@@ -35,10 +35,11 @@ jobs:
             ~/.cache/zig
           key: ghostty-vt-${{ runner.os }}-${{ hashFiles('scripts/fetch-ghostty-vt.sh') }}
 
-      - name: Fetch proot and libghostty-vt
+      - name: Fetch proot, libghostty-vt and sherpa-onnx
         run: |
           scripts/fetch-proot.sh
           scripts/fetch-ghostty-vt.sh
+          scripts/fetch-sherpa.sh
 
       - name: Build FOSS Debug APK
         run: ./gradlew :app:assembleFossDebug
