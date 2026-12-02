@@ -181,7 +181,7 @@
 
     <!-- Settings › licenses. -->
     <string name="licenses_title">giấy phép</string>
-    <string name="licenses_header">Omalauncher %1$s · © 2026 Simon Schubert\n\nỨng dụng có sử dụng phần mềm mã nguồn mở dưới đây.</string>
+    <string name="licenses_header">hrb launcher %1$s · © 2026 Simon Schubert\n\nỨng dụng có sử dụng phần mềm mã nguồn mở dưới đây.</string>
     <string name="licenses_website">trang web</string>
     <string name="licenses_source">mã nguồn</string>
     <string name="licenses_use_proot">chạy hệ thống Linux không bắt buộc</string>

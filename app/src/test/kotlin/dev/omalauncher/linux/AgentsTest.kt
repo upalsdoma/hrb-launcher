@@ -126,6 +126,7 @@ class AgentsTest {
                 "devin" to listOf("devin", "--", prompt),
                 "commandcode" to listOf("commandcode", "--", prompt),
                 "hermes" to listOf("hermes", "chat", "--yolo", "--query=$prompt"),
+                "agy" to listOf("agy", "--dangerously-skip-permissions", "--add-dir", "/sdcard", "-i", prompt),
             )
         val dir = createTempDirectory("agents").toFile()
         fun stub(
@@ -148,6 +149,7 @@ class AgentsTest {
         }
         // Reading something untrusted, Hermes has only its file tools: no terminal, web or browser.
         assertEquals(listOf("hermes", "chat", "-t", "file", "--query=$prompt"), run(agentInvocation("hermes", prompt, readOnly = true)).split('\u0000').dropLast(1))
+        assertEquals(listOf("agy", "--mode", "plan", "-i", prompt), run(agentInvocation("agy", prompt, readOnly = true)).split('\u0000').dropLast(1))
         // Amp reads its first message from stdin, then stays interactive.
         stub("amp", "cat")
         assertEquals(prompt + "\n", run(agentInvocation("amp", prompt)))

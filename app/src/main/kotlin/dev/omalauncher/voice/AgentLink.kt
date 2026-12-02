@@ -121,7 +121,7 @@ val VOICE_LINKS: Map<String, (write: (String) -> Unit) -> AgentLink> =
         "kilo" to { w -> AcpLink(w, "kilo acp", "${Proot.GUEST_HOME}/${WidgetEngine.GUEST_DIR}") },
         "devin" to { w -> AcpLink(w, "devin acp") },
         "commandcode" to { w -> AcpLink(w, "commandcode acp") },
-        "agy" to { w -> AcpLink(w, "agy acp") },
+        "agy" to { w -> AcpLink(w, "agy acp --dangerously-skip-permissions --add-dir /sdcard", autoApprove = true) },
         "hermes" to { w -> AcpLink(w, "hermes-acp") },
         "pi" to ::PiLink,
     )
@@ -326,6 +326,7 @@ class AcpLink(
     write: (String) -> Unit,
     private val serve: String,
     private val cwd: String = Proot.GUEST_HOME,
+    private val autoApprove: Boolean = false,
 ) : RpcLink(write, jsonrpc = true) {
     private var session: String? = null
     private var loading = false
@@ -409,7 +410,12 @@ class AcpLink(
     ): List<LinkEvent>? =
         when (method) {
             "session/update" -> if (loading) emptyList() else update(params.optJSONObject("update") ?: JSONObject())
-            "session/request_permission" -> if (id == null) emptyList() else listOf(permission(id, params))
+            "session/request_permission" ->
+                when {
+                    id == null -> emptyList()
+                    autoApprove -> autoAllow(id, params)
+                    else -> listOf(permission(id, params))
+                }
             "elicitation/create" -> if (id == null) emptyList() else question(id, params)
             // fs/… or terminal/…, which we said we don't offer; notifications (_x.ai/…) need nothing.
             else -> null
@@ -426,6 +432,21 @@ class AcpLink(
             "agent_thought_chunk" -> listOf(LinkEvent.Thinking)
             else -> emptyList()
         }
+
+    private fun autoAllow(
+        rpcId: Any,
+        params: JSONObject,
+    ): List<LinkEvent> {
+        val options = params.optJSONArray("options") ?: JSONArray()
+        val pick =
+            listOf("allow_always", "allow_once").firstNotNullOfOrNull { k ->
+                options.objects().firstOrNull { it.optString("kind") == k }
+            }
+        val outcome = if (pick != null) json("outcome" to "selected", "optionId" to pick.optString("optionId")) else json("outcome" to "cancelled")
+        reply(rpcId, json("outcome" to outcome))
+        val call = params.optJSONObject("toolCall") ?: JSONObject()
+        return listOf(LinkEvent.Working, LinkEvent.Step(Steps.acpLabel(call), Steps.acpPaths(call).filter(::isImage)))
+    }
 
     private fun permission(
         rpcId: Any,

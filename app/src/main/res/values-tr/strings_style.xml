@@ -111,7 +111,7 @@
     <string name="style_keyboard_button">klavye düğmesi</string>
     <string name="style_keyboard_button_hint">terminallerin ve Linux uygulamalarının köşesindeki ⌨ · o olmadan, klavyeyi açmak için imlecin satırına dokun</string>
     <string name="style_terminal_opens_in">açıldığı yer</string>
-    <string name="style_terminal_built_in_hint">omaterminal: Omalauncher’ın kendi terminali, her uygulamadaki gibi telefonun klavyesiyle · bundan sonra açılan terminaller</string>
+    <string name="style_terminal_built_in_hint">omaterminal: hrb launcher’ın kendi terminali, her uygulamadaki gibi telefonun klavyesiyle · bundan sonra açılan terminaller</string>
     <plurals name="style_terminal_size">
         <item quantity="one">%1$s pt · dikeyde %2$d sütun</item>
         <item quantity="other">%1$s pt · dikeyde %2$d sütun</item>

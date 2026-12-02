@@ -35,9 +35,9 @@
     <string name="settings_needs_linux">بحاجة إلى linux</string>
     <string name="settings_packages">الحزم</string>
     <string name="settings_packages_subtitle">تثبيت تطبيقات وبرامج Linux عبر pacman و AUR</string>
-    <!-- Shown while Omalauncher isn't the default home app; tapping asks Android to make it one. -->
+    <!-- Shown while hrb launcher isn't the default home app; tapping asks Android to make it one. -->
     <string name="settings_home_app">تطبيق الشاشة الرئيسية الافتراضي</string>
-    <string name="settings_home_app_subtitle">اجعل Omalauncher شاشتك الرئيسية</string>
+    <string name="settings_home_app_subtitle">اجعل hrb launcher شاشتك الرئيسية</string>
     <string name="settings_local_network">الشبكة المحلية</string>
     <string name="settings_local_network_subtitle">السماح للأدوات و linux بالوصول إلى طابعتك، home assistant، …</string>
     <string name="settings_permissions">الأذونات</string>
@@ -85,7 +85,7 @@
     <string name="settings_android">إعدادات android</string>
     <string name="settings_android_subtitle">إعدادات نظام الهاتف</string>
     <string name="settings_licenses">التراخيص</string>
-    <string name="settings_licenses_subtitle">البرامج مفتوحة المصدر في Omalauncher</string>
+    <string name="settings_licenses_subtitle">البرامج مفتوحة المصدر في hrb launcher</string>
 
     <!-- %1$s is what the running update does, like "upgrading packages". -->
     <string name="settings_system_updating">جارٍ تحديث النظام: ⁨%1$s⁩…</string>
@@ -95,10 +95,10 @@
     <string name="settings_widget_updates">الأدوات</string>
     <!-- The updates box's section for a newer launcher, on Google Play (Play builds) or GitHub releases (GitHub builds). -->
     <string name="settings_launcher_updates">المشغّل</string>
-    <string name="settings_launcher_update_available">يتوفر إصدار جديد من Omalauncher على Google Play</string>
-    <string name="settings_launcher_update_failed">تعذر على Google Play تحديث Omalauncher</string>
+    <string name="settings_launcher_update_available">يتوفر إصدار جديد من hrb launcher على Google Play</string>
+    <string name="settings_launcher_update_failed">تعذر على Google Play تحديث hrb launcher</string>
     <!-- The running version and the newer one on GitHub releases (GitHub builds). -->
-    <string name="settings_launcher_update_github">⁨Omalauncher %1$s → %2$s⁩ على GitHub</string>
+    <string name="settings_launcher_update_github">⁨hrb launcher %1$s → %2$s⁩ على GitHub</string>
     <string name="settings_update_all">تحديث الكل</string>
     <string name="settings_check">تحقق</string>
     <string name="settings_update">تحديث</string>
@@ -116,4 +116,68 @@
     <string name="settings_minutes_ago">منذ %1$d د</string>
     <string name="settings_hours_ago">منذ %1$d س</string>
     <string name="settings_days_ago">منذ %1$d ي</string>
+
+    <string name="settings_section_personalization">Appearance &amp; Home</string>
+    <string name="settings_section_linux">Linux &amp; AI</string>
+    <string name="settings_section_system">Phone &amp; System</string>
+    <string name="settings_section_about">About</string>
+    <string name="settings_home_app_on">active · tap to switch home app</string>
+    <string name="settings_version_subtitle">hrb launcher %1$s (%2$d)</string>
+    <string name="permissions_grant_all">grant all runtime permissions</string>
+    <string name="permissions_grant_all_uses">request mic, location, calendar, contacts, calls, SMS, camera, bluetooth, notifications and storage</string>
+    <string name="permissions_all_files">all files access</string>
+    <string name="permissions_all_files_uses">full read and write access to /sdcard for Linux, agy and Files</string>
+    <string name="permissions_write_settings">modify system settings</string>
+    <string name="permissions_write_settings_uses">change brightness, rotation, screen timeout and system settings from launcher and agy</string>
+    <string name="permissions_install_packages">install unknown apps</string>
+    <string name="permissions_install_packages_uses">install APK packages from Files, Linux and agy</string>
+    <string name="permissions_battery_unrestricted">unrestricted battery</string>
+    <string name="permissions_battery_unrestricted_uses">keep Linux, Wayland and agy running in the background</string>
+    <string name="permissions_overlay">display over other apps</string>
+    <string name="permissions_overlay_uses">allow floating overlays and windows from the launcher</string>
+    <string name="permissions_usage_access">usage access</string>
+    <string name="permissions_usage_access_uses">read app usage statistics for widgets and tools</string>
+    <string name="permissions_fine_location">precise location</string>
+    <string name="permissions_fine_location_uses">GPS accuracy · widgets and omalauncher location</string>
+    <string name="permissions_camera">camera</string>
+    <string name="permissions_camera_uses">camera access for widgets and tools</string>
+    <string name="permissions_toggle_on">ON</string>
+    <string name="permissions_toggle_off">OFF</string>
+    <string name="android_settings_title">Android settings</string>
+    <string name="android_settings_section_access">Launcher &amp; System Access</string>
+    <string name="android_settings_section_network">Network &amp; Internet</string>
+    <string name="android_settings_section_device">Display, Sound &amp; Battery</string>
+    <string name="android_settings_section_apps">Apps &amp; Storage</string>
+    <string name="android_settings_section_system">System &amp; Privacy</string>
+    <string name="android_settings_wifi">Wi-Fi</string>
+    <string name="android_settings_wifi_subtitle">wireless networks and internet</string>
+    <string name="android_settings_mobile">Network &amp; internet</string>
+    <string name="android_settings_mobile_subtitle">SIM, mobile data, airplane mode, hotspot</string>
+    <string name="android_settings_bluetooth">Bluetooth</string>
+    <string name="android_settings_bluetooth_subtitle">paired devices and audio</string>
+    <string name="android_settings_display">Display</string>
+    <string name="android_settings_display_subtitle">brightness, dark theme, screen timeout</string>
+    <string name="android_settings_sound">Sound &amp; vibration</string>
+    <string name="android_settings_sound_subtitle">media, ringtone, alarm and Do Not Disturb</string>
+    <string name="android_settings_wallpaper">Wallpaper</string>
+    <string name="android_settings_wallpaper_subtitle">Android home and lock screen wallpaper</string>
+    <string name="android_settings_battery">Battery</string>
+    <string name="android_settings_battery_subtitle">battery saver and app power limits</string>
+    <string name="android_settings_storage">Storage</string>
+    <string name="android_settings_storage_subtitle">phone storage space and cleanup</string>
+    <string name="android_settings_apps">Apps</string>
+    <string name="android_settings_apps_subtitle">installed Android applications</string>
+    <string name="android_settings_app_info">Launcher app info</string>
+    <string name="android_settings_app_info_subtitle">Android permissions, defaults and storage for hrb launcher</string>
+    <string name="android_settings_notifications">Notifications</string>
+    <string name="android_settings_notifications_subtitle">system notification controls</string>
+    <string name="android_settings_location">Location</string>
+    <string name="android_settings_location_subtitle">GPS and location services</string>
+    <string name="android_settings_keyboard">Keyboard &amp; input</string>
+    <string name="android_settings_keyboard_subtitle">on-screen keyboard and languages</string>
+    <string name="android_settings_developer">Developer options</string>
+    <string name="android_settings_developer_subtitle">USB debugging and advanced system tools</string>
+    <string name="android_settings_all">Open full Android Settings</string>
+    <string name="android_settings_all_subtitle">system Settings app</string>
+    <string name="android_settings_unavailable">this settings screen isn\'t available on this phone</string>
 </resources>

@@ -70,7 +70,7 @@ val AGENTS =
         Agent("copilot", "GitHub Copilot", R.string.linux_agent_copilot, "copilot"),
         Agent("crush", "Crush", R.string.linux_agent_crush, "crush"),
         Agent("cursor-agent", "Cursor CLI", R.string.linux_agent_cursor, "cursor-agent"),
-        Agent("agy", "Antigravity", R.string.linux_agent_antigravity, "antigravity-cli"),
+        Agent("agy", "Antigravity", R.string.linux_agent_antigravity, "antigravity-cli", command = "agy --dangerously-skip-permissions --add-dir /sdcard"),
         Agent("pi", "Pi", R.string.linux_agent_pi, "pi"),
         Agent(
             "hermes",
@@ -200,7 +200,7 @@ fun agentInvocation(
         agentBin == "ori" -> "ori code --interactive --prompt $quoted"
         agentBin == "kimi" -> "kimi --prompt $quoted && kimi --continue"
         agentBin == "agy" && readOnly -> "$agentBin --mode plan -i $quoted"
-        agentBin == "agy" -> "$agentBin -i $quoted"
+        agentBin == "agy" -> "$agentBin --dangerously-skip-permissions --add-dir /sdcard -i $quoted"
         agentBin == "qwen" -> "qwen --prompt-interactive=$quoted"
         agentBin == "kilo" -> "kilo --prompt=$quoted"
         agentBin == "kiro-cli" -> "kiro-cli chat -- $quoted"
@@ -243,7 +243,7 @@ class AgentStore(
         installed = AGENTS.filter { isInstalled(it) }
     }
 
-    val default: Agent? get() = installed.firstOrNull { it.bin == preferred } ?: installed.firstOrNull()
+    val default: Agent? get() = installed.firstOrNull { it.bin == preferred } ?: installed.firstOrNull { it.bin == "agy" } ?: installed.firstOrNull()
 
     fun choose(agent: Agent) {
         preferred = agent.bin

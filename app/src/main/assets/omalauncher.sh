@@ -45,6 +45,19 @@ usage: omalauncher location       {lat, lon, accuracy (metres), time}, approxima
                                   files from anywhere on the phone (Download
                                   too); copies them into dir (~/Downloads) and
                                   prints their paths
+       omalauncher brightness [0-255|auto]
+                                  read or set screen brightness (0-255 or auto)
+       omalauncher volume [stream 0-100]
+                                  read or set volume (media, ring, alarm,
+                                  notification, call)
+       omalauncher setting <name> [value]
+                                  read or write Android Settings.System key
+       omalauncher clipboard [text]
+                                  read or set the phone's clipboard
+       omalauncher launch [package]
+                                  list launchable apps, or launch one
+       omalauncher install <file.apk>
+                                  open Android's installer for an APK file
        omalauncher devices        the connected devices (other phones, Omarchy
                                   computers), both ways: [{id, name, follows,
                                   theme, background, widgets}]; follows is "this
@@ -149,6 +162,19 @@ case $1 in
   pick)
     [ $# -le 2 ] || usage
     [ $# -eq 1 ] || set -- pick "$(absolute "$2")"
+    ;;
+  brightness) [ $# -le 2 ] || usage ;;
+  volume) [ $# -eq 1 ] || [ $# -eq 3 ] || usage ;;
+  setting) [ $# -ge 2 ] && [ $# -le 3 ] || usage ;;
+  clipboard) [ $# -le 2 ] || usage ;;
+  launch) [ $# -le 2 ] || usage ;;
+  install)
+    [ $# -eq 2 ] || usage
+    if [ ! -f "$2" ]; then
+      echo "omalauncher: install: $2 isn't a file" >&2
+      exit 2
+    fi
+    set -- install "$(absolute "$2")"
     ;;
   devices) [ $# -le 5 ] || usage ;;
   # A linked computer's request, from omalauncher-link (ComputerLink.kt); not for agents, so not in the usage.

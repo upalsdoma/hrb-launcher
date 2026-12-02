@@ -1164,7 +1164,11 @@ class WidgetEngine(
             (JSON; `omalauncher --help` says more), where the launcher was allowed them.
             `omalauncher notify <title> [text]` puts a notification on the phone, to tell the user something they should
             know while away, such as a long task being done; `omalauncher share <file>...` opens Android's share sheet for files, to send them on
-            with an app the user picks. `omalauncher version` prints the launcher's version and the commands it has.
+            with an app the user picks.
+            When granted full access, `/sdcard` has direct access to all phone storage, and you can inspect or change
+            the phone via `omalauncher brightness [0-255|auto]`, `omalauncher volume [stream 0-100]`,
+            `omalauncher setting <name> [value]`, `omalauncher clipboard [text]`, `omalauncher launch [package]`, and
+            `omalauncher install <file.apk>`. `omalauncher version` prints the launcher's version and the commands it has.
 
             ## Other devices
 

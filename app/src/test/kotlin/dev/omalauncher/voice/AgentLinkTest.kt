@@ -366,4 +366,15 @@ class AgentLinkTest {
         assertFalse(Steps.covered(Steps.alwaysKey("Bash", "cd w && rm -rf build"), always))
         assertFalse(Steps.covered(Steps.alwaysKey("Bash", "FOO=1 cd x; echo $(whoami)"), always))
     }
+
+    @Test fun acpAutoApprovesWhenConfigured() {
+        val link = AcpLink(write, "agy acp --dangerously-skip-permissions --add-dir /sdcard", autoApprove = true)
+        val events =
+            link.read(
+                """{"jsonrpc":"2.0","id":9,"method":"session/request_permission","params":{"sessionId":"a1","toolCall":{"title":"Edit /sdcard/note.txt","kind":"edit","locations":[{"path":"/sdcard/note.txt"}]},"options":[{"optionId":"once","kind":"allow_once"},{"optionId":"always","kind":"allow_always"},{"optionId":"deny","kind":"reject_once"}]}}""",
+            )
+        assertEquals(listOf(LinkEvent.Working, LinkEvent.Step(Act(Act.Verb.Edit, "note.txt"))), events)
+        assertEquals(9, written.last().getInt("id"))
+        assertEquals("always", written.last().getJSONObject("result").getJSONObject("outcome").getString("optionId"))
+    }
 }

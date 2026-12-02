@@ -13,9 +13,12 @@ import dev.omalauncher.widgets.lang.Str
 import dev.omalauncher.widgets.runtime.battery
 import android.content.ActivityNotFoundException
 import android.content.ClipData
+import android.content.ClipboardManager
 import android.content.Intent
+import android.media.AudioManager
 import android.net.Uri
 import android.os.PowerManager
+import android.provider.Settings
 import androidx.core.content.FileProvider
 import dev.omalauncher.system.postLinuxNotification
 import dev.omalauncher.upgrade.Managed
@@ -115,6 +118,12 @@ class PhoneBridge(
                     "get" -> withContext(Dispatchers.IO) { get(args.drop(1)) }
                     "put" -> withContext(Dispatchers.IO) { put(args.drop(1)) }
                     "pick" -> pick(args.getOrNull(1)?.takeIf { it.isNotEmpty() } ?: Proot.GUEST_DOWNLOADS)
+                    "brightness" -> brightness(args.drop(1))
+                    "volume" -> volume(args.drop(1))
+                    "setting" -> setting(args.drop(1))
+                    "clipboard" -> clipboard(args.drop(1))
+                    "launch" -> launchApp(args.getOrNull(1)?.takeIf { it.isNotEmpty() })
+                    "install" -> installApk(args.getOrNull(1)?.takeIf { it.isNotEmpty() })
                     "link" -> link().handle(args.drop(1), deviceSync())
                     "devices" -> link().devices(args.drop(1), deviceSync())
                     else -> Answer.Usage("unknown command '${args[0]}'")
@@ -282,6 +291,127 @@ class PhoneBridge(
         return Answer.Ok(after.without("supported", "granted"))
     }
 
+    private fun brightness(args: List<String>): Answer {
+        if (args.isEmpty()) {
+            val level = runCatching { Settings.System.getInt(context.contentResolver, Settings.System.SCREEN_BRIGHTNESS) }.getOrNull() ?: return Answer.Error("brightness unavailable")
+            val mode = runCatching { Settings.System.getInt(context.contentResolver, Settings.System.SCREEN_BRIGHTNESS_MODE) }.getOrNull()
+            return Answer.Ok(
+                Obj(
+                    mapOf(
+                        "level" to Num(level.toDouble()),
+                        "mode" to Str(if (mode == Settings.System.SCREEN_BRIGHTNESS_MODE_AUTOMATIC) "auto" else "manual"),
+                    ),
+                ),
+            )
+        }
+        if (args.size > 1) return Answer.Usage("brightness [0-255|auto]")
+        if (!Settings.System.canWrite(context)) return Answer.Denied(NOT_ALLOWED.format("modify system settings"))
+        val arg = args[0]
+        if (arg == "auto") {
+            Settings.System.putInt(context.contentResolver, Settings.System.SCREEN_BRIGHTNESS_MODE, Settings.System.SCREEN_BRIGHTNESS_MODE_AUTOMATIC)
+            return brightness(emptyList())
+        }
+        val level = arg.toIntOrNull()?.takeIf { it in 0..255 } ?: return Answer.Usage("brightness: 0 to 255, or auto")
+        Settings.System.putInt(context.contentResolver, Settings.System.SCREEN_BRIGHTNESS_MODE, Settings.System.SCREEN_BRIGHTNESS_MODE_MANUAL)
+        Settings.System.putInt(context.contentResolver, Settings.System.SCREEN_BRIGHTNESS, level)
+        return brightness(emptyList())
+    }
+
+    private fun volume(args: List<String>): Answer {
+        val audio = context.getSystemService(AudioManager::class.java) ?: return Answer.Error("audio service unavailable")
+        val streams =
+            mapOf(
+                "media" to AudioManager.STREAM_MUSIC,
+                "ring" to AudioManager.STREAM_RING,
+                "alarm" to AudioManager.STREAM_ALARM,
+                "notification" to AudioManager.STREAM_NOTIFICATION,
+                "call" to AudioManager.STREAM_VOICE_CALL,
+            )
+        if (args.isEmpty()) {
+            return Answer.Ok(
+                Obj(
+                    streams.mapValues { (_, stream) ->
+                        val max = audio.getStreamMaxVolume(stream).coerceAtLeast(1)
+                        val cur = audio.getStreamVolume(stream)
+                        Num(((cur * 100.0) / max).toInt().toDouble())
+                    },
+                ),
+            )
+        }
+        if (args.size != 2) return Answer.Usage("volume [media|ring|alarm|notification|call 0-100]")
+        val stream = streams[args[0]] ?: return Answer.Usage("volume: unknown stream '${args[0]}'")
+        val pct = args[1].toIntOrNull()?.takeIf { it in 0..100 } ?: return Answer.Usage("volume: 0 to 100")
+        val max = audio.getStreamMaxVolume(stream)
+        val target = ((pct / 100.0) * max).toInt().coerceIn(0, max)
+        audio.setStreamVolume(stream, target, 0)
+        return volume(emptyList())
+    }
+
+    private fun setting(args: List<String>): Answer {
+        if (args.isEmpty() || args.size > 2) return Answer.Usage("setting <name> [value]")
+        val key = args[0]
+        if (args.size == 1) {
+            val value = Settings.System.getString(context.contentResolver, key)
+            return Answer.Ok(Obj(mapOf("key" to Str(key), "value" to (value?.let(::Str) ?: Null))))
+        }
+        if (!Settings.System.canWrite(context)) return Answer.Denied(NOT_ALLOWED.format("modify system settings"))
+        val ok = Settings.System.putString(context.contentResolver, key, args[1])
+        return if (ok) Answer.Ok(Obj(mapOf("key" to Str(key), "value" to Str(args[1])))) else Answer.Error("setting: cannot write $key")
+    }
+
+    private suspend fun clipboard(args: List<String>): Answer {
+        if (args.size > 1) return Answer.Usage("clipboard [text]")
+        return withContext(Dispatchers.Main) {
+            val cm = context.getSystemService(ClipboardManager::class.java) ?: return@withContext Answer.Error("clipboard unavailable")
+            if (args.isEmpty()) {
+                val text = cm.primaryClip?.takeIf { it.itemCount > 0 }?.getItemAt(0)?.coerceToText(context)?.toString()
+                Answer.Ok(Obj(mapOf("text" to (text?.let(::Str) ?: Null))))
+            } else {
+                cm.setPrimaryClip(ClipData.newPlainText("text", args[0]))
+                Answer.Ok(Obj(mapOf("text" to Str(args[0]))))
+            }
+        }
+    }
+
+    private fun launchApp(pkg: String?): Answer {
+        val pm = context.packageManager
+        if (pkg == null) {
+            val intent = Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER)
+            val apps =
+                pm.queryIntentActivities(intent, 0)
+                    .map { info ->
+                        Obj(
+                            mapOf(
+                                "package" to Str(info.activityInfo.packageName),
+                                "label" to Str(info.loadLabel(pm).toString()),
+                            ),
+                        )
+                    }.sortedBy { (it.fields["label"] as Str).v.lowercase() }
+            return Answer.Ok(Lst(apps))
+        }
+        val intent = pm.getLaunchIntentForPackage(pkg) ?: return Answer.Error("launch: no app '$pkg'")
+        intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        context.startActivity(intent)
+        return Answer.Ok(null)
+    }
+
+    private suspend fun installApk(path: String?): Answer {
+        if (path == null) return Answer.Usage("install: <file.apk>")
+        if (!context.packageManager.canRequestPackageInstalls()) return Answer.Denied(NOT_ALLOWED.format("install unknown apps"))
+        val file = withContext(Dispatchers.IO) { proot.guestFile(path)?.takeIf { it.isFile } } ?: return Answer.Error("install: $path can't be read from Linux")
+        val uri = runCatching { FileProvider.getUriForFile(context, context.packageName + ".files", file) }.getOrNull() ?: return Answer.Error("install: $path can't be handed to Android")
+        val intent =
+            Intent(Intent.ACTION_VIEW)
+                .setDataAndType(uri, "application/vnd.android.package-archive")
+                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_GRANT_READ_URI_PERMISSION)
+        return try {
+            context.startActivity(intent)
+            Answer.Ok(null)
+        } catch (e: ActivityNotFoundException) {
+            Answer.Error("install: no package installer")
+        }
+    }
+
     internal sealed class Answer(
         val text: String,
     ) {
@@ -309,7 +439,7 @@ class PhoneBridge(
         const val COMMAND = "omalauncher"
         const val OLD_COMMAND = "phone"
         const val SCRIPT = "$COMMAND.sh"
-        val COMMANDS = listOf("location", "calendar", "airpods", "battery", "notify", "share", "folders", "ls", "get", "put", "pick", "devices", "version")
+        val COMMANDS = listOf("location", "calendar", "airpods", "battery", "notify", "share", "folders", "ls", "get", "put", "pick", "brightness", "volume", "setting", "clipboard", "launch", "install", "devices", "version")
         const val NO_NOTIFICATIONS = "the launcher may not post notifications; turn them on in its settings (permissions), or the \"agents and scripts\" ones in Android's"
         const val NOT_ALLOWED = "the launcher isn't allowed the %s; a widget that shows it asks, or Android's settings for the app"
         const val LOCATION_MS = 10_000L

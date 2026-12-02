@@ -44,7 +44,9 @@ class PhoneLocation(
 
     private var granted by mutableStateOf(check())
 
-    private fun check() = context.hasPermission(Manifest.permission.ACCESS_COARSE_LOCATION)
+    private fun check() =
+        context.hasPermission(Manifest.permission.ACCESS_FINE_LOCATION) ||
+            context.hasPermission(Manifest.permission.ACCESS_COARSE_LOCATION)
 
     fun recheck() {
         granted = check()

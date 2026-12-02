@@ -54,6 +54,7 @@ import dev.omalauncher.ui.Mono
 import dev.omalauncher.ui.OverlayPanel
 import dev.omalauncher.ui.Palette
 import dev.omalauncher.ui.ReadingWidth
+import dev.omalauncher.ui.SectionLabel
 import dev.omalauncher.ui.Symbol
 import dev.omalauncher.ui.TextSize
 import dev.omalauncher.ui.card
@@ -74,6 +75,7 @@ fun SettingsScreen(
     onLicenses: () -> Unit,
     onGestures: () -> Unit,
     onPermissions: () -> Unit,
+    onAndroid: () -> Unit,
     onComputers: () -> Unit,
 ) {
     val context = LocalContext.current
@@ -111,52 +113,69 @@ fun SettingsScreen(
                 LinuxState.NotInstalled -> stringResource(R.string.settings_linux_not_installed)
             }
         val needsLinux = stringResource(R.string.settings_needs_linux)
-        val rows =
-            listOfNotNull(
-                SettingsRow(R.string.settings_style, runtime.themes.current?.title ?: stringResource(R.string.settings_style_subtitle), onStyle),
-                SettingsRow(R.string.settings_pages, pluralStringResource(R.plurals.settings_pages_subtitle, runtime.widgets.pages.size, runtime.widgets.pages.size), onPages),
-                SettingsRow(
-                    R.string.settings_gestures,
-                    stringResource(R.string.settings_gestures_subtitle, runtime.gestureLabel(runtime.gestures.swipeUp), runtime.gestureLabel(runtime.gestures.swipeDown)),
-                    onGestures,
-                ),
-                languageRow(),
-                SettingsRow(R.string.settings_linux, linuxStatus, onLinux),
-                if (installed) {
-                    SettingsRow(
-                        R.string.settings_agents,
-                        runtime.agents.default?.let { stringResource(R.string.settings_agents_default, it.name) } ?: stringResource(R.string.settings_agents_install),
-                        onAgents,
-                    )
-                } else {
-                    SettingsRow(R.string.settings_agents, needsLinux, onLinux)
-                },
-                SettingsRow(R.string.settings_packages, if (installed) stringResource(R.string.settings_packages_subtitle) else needsLinux, if (installed) onPackages else onLinux),
-                SettingsRow(R.string.link_computers_title, linkedComputersStatus(runtime), onComputers),
-                if (notHome) {
-                    SettingsRow(R.string.settings_home_app, stringResource(R.string.settings_home_app_subtitle)) {
-                        askHome.launch(roles.createRequestRoleIntent(RoleManager.ROLE_HOME))
-                    }
-                } else {
-                    null
-                },
-                if (localNetworkMissing) {
-                    SettingsRow(R.string.settings_local_network, stringResource(R.string.settings_local_network_subtitle)) {
-                        askLocalNetwork()
-                    }
-                } else {
-                    null
-                },
-                SettingsRow(R.string.settings_permissions, stringResource(R.string.settings_permissions_subtitle), onPermissions),
-                SettingsRow(R.string.settings_android, stringResource(R.string.settings_android_subtitle)) {
-                    context.startActivity(Intent(Settings.ACTION_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
-                },
-                SettingsRow(R.string.settings_licenses, stringResource(R.string.settings_licenses_subtitle), onLicenses),
+        val sections =
+            listOf(
+                R.string.settings_section_personalization to
+                    listOf(
+                        SettingsRow(R.string.settings_style, runtime.themes.current?.title ?: stringResource(R.string.settings_style_subtitle), onStyle),
+                        SettingsRow(R.string.settings_pages, pluralStringResource(R.plurals.settings_pages_subtitle, runtime.widgets.pages.size, runtime.widgets.pages.size), onPages),
+                        SettingsRow(
+                            R.string.settings_gestures,
+                            stringResource(R.string.settings_gestures_subtitle, runtime.gestureLabel(runtime.gestures.swipeUp), runtime.gestureLabel(runtime.gestures.swipeDown)),
+                            onGestures,
+                        ),
+                        languageRow(),
+                    ),
+                R.string.settings_section_linux to
+                    listOf(
+                        SettingsRow(R.string.settings_linux, linuxStatus, onLinux),
+                        if (installed) {
+                            SettingsRow(
+                                R.string.settings_agents,
+                                runtime.agents.default?.let { stringResource(R.string.settings_agents_default, it.name) } ?: stringResource(R.string.settings_agents_install),
+                                onAgents,
+                            )
+                        } else {
+                            SettingsRow(R.string.settings_agents, needsLinux, onLinux)
+                        },
+                        SettingsRow(R.string.settings_packages, if (installed) stringResource(R.string.settings_packages_subtitle) else needsLinux, if (installed) onPackages else onLinux),
+                        SettingsRow(R.string.link_computers_title, linkedComputersStatus(runtime), onComputers),
+                    ),
+                R.string.settings_section_system to
+                    listOfNotNull(
+                        SettingsRow(R.string.settings_permissions, stringResource(R.string.settings_permissions_subtitle), onPermissions),
+                        SettingsRow(R.string.settings_android, stringResource(R.string.settings_android_subtitle), onAndroid),
+                        if (roles.isRoleAvailable(RoleManager.ROLE_HOME)) {
+                            SettingsRow(
+                                R.string.settings_home_app,
+                                stringResource(if (notHome) R.string.settings_home_app_subtitle else R.string.settings_home_app_on),
+                            ) {
+                                if (notHome) {
+                                    askHome.launch(roles.createRequestRoleIntent(RoleManager.ROLE_HOME))
+                                } else {
+                                    context.startActivity(Intent(Settings.ACTION_HOME_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+                                }
+                            }
+                        } else {
+                            null
+                        },
+                        if (localNetworkMissing) {
+                            SettingsRow(R.string.settings_local_network, stringResource(R.string.settings_local_network_subtitle)) {
+                                askLocalNetwork()
+                            }
+                        } else {
+                            null
+                        },
+                    ),
+                R.string.settings_section_about to
+                    listOf(
+                        SettingsRow(R.string.settings_licenses, stringResource(R.string.settings_version_subtitle, BuildConfig.VERSION_NAME, BuildConfig.VERSION_CODE), onLicenses),
+                    ),
             )
         Column(Modifier.verticalScroll(rememberScrollState())) {
             UpdatesBox(runtime, installed)
             if (installed) SetupUpdates(runtime)
-            SettingsRows(rows)
+            SettingsSections(sections)
         }
     }
 }
@@ -181,27 +200,31 @@ private fun languageRow(): SettingsRow {
 }
 
 @Composable
-private fun SettingsRows(rows: List<SettingsRow>) {
+private fun SettingsSections(sections: List<Pair<Int, List<SettingsRow>>>) {
     val next = remember { FocusRequester() }
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        for (row in rows) {
-            key(row.title) {
-                var open by remember { mutableStateOf(false) }
-                Row(
-                    when (row.title) {
-                        R.string.settings_home_app, R.string.settings_local_network -> Modifier.passesKeys(next)
-                        R.string.settings_android -> Modifier.focusRequester(next)
-                        else -> Modifier
-                    }.card(onClick = { if (row.menu != null) open = !open else row.onClick() }),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    Column(Modifier.weight(1f)) {
-                        BasicText(stringResource(row.title), style = Mono.copy(fontSize = TextSize.Item))
-                        BasicText(row.subtitle, style = Mono.copy(color = Palette.muted, fontSize = TextSize.Small))
-                    }
-                    Box {
-                        Symbol(if (row.menu == null) Glyph.ChevronRight else if (open) Glyph.ChevronUp else Glyph.ChevronDown, Palette.accent, fontSize = TextSize.Title)
-                        if (open) row.menu?.invoke { open = false }
+        for ((header, rows) in sections) {
+            if (rows.isEmpty()) continue
+            SectionLabel(stringResource(header))
+            for (row in rows) {
+                key(row.title) {
+                    var open by remember { mutableStateOf(false) }
+                    Row(
+                        when (row.title) {
+                            R.string.settings_home_app, R.string.settings_local_network -> Modifier.passesKeys(next)
+                            R.string.settings_licenses -> Modifier.focusRequester(next)
+                            else -> Modifier
+                        }.card(onClick = { if (row.menu != null) open = !open else row.onClick() }),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Column(Modifier.weight(1f)) {
+                            BasicText(stringResource(row.title), style = Mono.copy(fontSize = TextSize.Item))
+                            BasicText(row.subtitle, style = Mono.copy(color = Palette.muted, fontSize = TextSize.Small))
+                        }
+                        Box {
+                            Symbol(if (row.menu == null) Glyph.ChevronRight else if (open) Glyph.ChevronUp else Glyph.ChevronDown, Palette.accent, fontSize = TextSize.Title)
+                            if (open) row.menu?.invoke { open = false }
+                        }
                     }
                 }
             }
