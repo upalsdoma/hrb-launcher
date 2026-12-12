@@ -29,7 +29,7 @@ RAW="$HERE/../store/screenshots/raw"
 L10N="$HERE/../store/screenshots/l10n"
 RES="$HERE/../app/src/main/res"
 LANGS=(${LANGS:-en id es pt de zh ru ja uk tr it})
-SHIMS=files/arch/root/.local/share/mise/shims
+SHIMS=files/fedora/root/.local/share/mise/shims
 PKG=dev.omalauncher
 BACKUP=cache/store-backup.tar
 SIZE=1080x2400
@@ -62,7 +62,7 @@ app() { adb shell "run-as $PKG --user $user sh -c 'cd $DATA && $*'"; }
 
 standins=()
 for r in "${RECENT[@]}"; do
-  case $r in l:agent-hermes) f=files/arch/root/.hermes/hermes-agent/.hermes-bootstrap-complete ;; l:agent-*) f=$SHIMS/${r#l:agent-} ;; *) continue ;; esac
+  case $r in l:agent-hermes) f=files/fedora/root/.hermes/hermes-agent/.hermes-bootstrap-complete ;; l:agent-*) f=$SHIMS/${r#l:agent-} ;; *) continue ;; esac
   if ! app "test -L $f || test -e $f"; then standins+=("$f"); fi
 done
 
@@ -204,12 +204,12 @@ guest_demo() {
   put "$HERE/store-previews-demo.sh" files/widgets/.demo.sh
   put "$f" files/widgets/.demo-run.sh
   rm "$f"
-  [ "$1" != on ] || app "ls -A files/arch/root > cache/store-home-before"
+  [ "$1" != on ] || app "ls -A files/fedora/root > cache/store-home-before"
   app "rm -f files/widgets/.demo.done"
   adb shell am start -n $PKG/.MainActivity --es exec "'bash .config/omalauncher/widgets/.demo-run.sh'" >/dev/null
   wait_for 120 "run-as $PKG test -f $DATA/files/widgets/.demo.done" || echo "demo $1 didn't finish" >&2
   app "rm -f files/widgets/.demo.sh files/widgets/.demo-run.sh files/widgets/.demo.done"
-  [ "$1" != off ] || app "cd files/arch/root && for d in .claude .gemini .grok Projects projects; do grep -qx \$d ../../../cache/store-home-before || rm -rf \$d; done; rm ../../../cache/store-home-before"
+  [ "$1" != off ] || app "cd files/fedora/root && for d in .claude .gemini .grok Projects projects; do grep -qx \$d ../../../cache/store-home-before || rm -rf \$d; done; rm ../../../cache/store-home-before"
   if [ "$1" = on ]; then demo_on=1; else demo_on=; fi
 }
 

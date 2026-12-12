@@ -1,4 +1,4 @@
-Omalauncher to ekran główny przyjazny klawiaturze, który przenosi wygląd Omarchy na Androida i potrafi uruchomić pełny system Arch Linux ARM obok aplikacji na telefonie.
+Omalauncher to ekran główny przyjazny klawiaturze, który przenosi wygląd Omarchy na Androida i potrafi uruchomić pełny system Fedora obok aplikacji na telefonie.
 
 MOTYWY
 Wybierz jeden z 22 motywów Omarchy: Tokyo Night, Catppuccin, Gruvbox, Nord, Rose Pine, Kanagawa, Everforest i inne. Każdy motyw koloruje cały launcher i ma własne tapety, których możesz też używać jako tapety animowanej.
@@ -10,11 +10,11 @@ EKRAN GŁÓWNY, WIDŻETY I EKRANY
 • Sklep z widżetami, ekranami, małymi aplikacjami i grami, napisanymi w małym otwartym języku, który możesz sam edytować
 • Szuflada aplikacji z wyszukiwarką wszystkich aplikacji na Androida
 
-ARCH LINUX (OPCJONALNIE)
-Launcher działa bez niego. Jeśli chcesz, Omalauncher pobierze Arch Linux ARM i uruchomi go przez proot, bez roota.
+FEDORA (OPCJONALNIE)
+Launcher działa bez niego. Jeśli chcesz, Omalauncher pobierze Fedora i uruchomi go przez proot, bez roota.
 • Aplikacje linuksowe otwierają się we własnych oknach, każde z własną kartą w Ostatnich
 • Omalauncher jest kompozytorem Wayland, więc działają aplikacje graficzne, takie jak foot
-• Wyszukuj i instaluj pakiety z Arch Linux ARM i AUR
+• Wyszukuj i instaluj pakiety z Fedora
 • Widżety terminala, które uruchamiają polecenia na ekranie głównym
 • Pliki, menedżer plików dla katalogu domowego Linuksa i wybranych folderów telefonu: kopiuj, przenoś, zmieniaj nazwy, usuwaj, otwieraj i udostępniaj pliki
 • Twój motyw obejmuje też aplikacje linuksowe
@@ -34,4 +34,4 @@ English, Bahasa Indonesia, Español, Português, Deutsch, 简体中文, Русс
 PRYWATNOŚĆ
 Bez konta, bez reklam, bez śledzenia. Omalauncher łączy się z internetem tylko po to, by pobrać motywy, widżety, pogodę i, jeśli zechcesz, Linuksa i jego pakiety.
 
-Omalauncher to niezależny projekt, niezwiązany z Omarchy ani z Arch Linux.
+Omalauncher to niezależny projekt, niezwiązany z Omarchy ani z Fedora.

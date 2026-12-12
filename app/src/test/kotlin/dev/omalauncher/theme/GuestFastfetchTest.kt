@@ -137,10 +137,10 @@ class GuestFastfetchTest {
         org.json.JSONObject(out)
     }
 
-    @Test fun countsTheDaysSincePacmansFirstLogLine() {
+    @Test fun countsTheDaysSinceTheOldestPackageWasInstalled() {
         val out = guestFastfetch(software)
         assertFalse(out, "%W" in out)
-        assertTrue(out, "- $(date -d \\\"$(head -n1 /var/log/pacman.log | cut -c2-25)\\\" +%s)) / 86400 ))" in out)
+        assertTrue(out, "- $(rpm -qa --qf '%{INSTALLTIME}\\\\n' | sort -n | head -n1)) / 86400 ))" in out)
     }
 
     @Test fun leavesTheOlderConfigAsItWas() {

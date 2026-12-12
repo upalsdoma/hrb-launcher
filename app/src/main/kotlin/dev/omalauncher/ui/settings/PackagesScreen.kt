@@ -46,14 +46,14 @@ fun PackagesScreen(
     runtime: Runtime,
     onDismiss: () -> Unit,
 ) {
-    val pacman = runtime.pacman
+    val dnf = runtime.dnf
     val scope = rememberCoroutineScope()
     var query by remember { mutableStateOf("") }
-    val revision = pacman.revision.intValue
+    val revision = dnf.revision.intValue
     val loaded by produceState<Pair<String, List<Package>>?>(null, query, revision) {
         val q = query.trim()
         if (q.isNotEmpty()) delay(350)
-        value = q to (if (q.isEmpty()) pacman.installed() else pacman.search(q))
+        value = q to (if (q.isEmpty()) dnf.installed() else dnf.search(q))
     }
     val searching = loaded?.first != query.trim()
 
@@ -78,14 +78,13 @@ fun PackagesScreen(
             }
         BasicText(status, Modifier.padding(bottom = 6.dp), style = Mono.copy(color = Palette.muted))
         LazyColumn(contentPadding = LocalPanelScrollEnd.current, verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            // pacman lists a package in two repos (one the user added) twice.
-            items(list, key = { "${it.repo}/${it.name}" }) { pkg ->
+            items(list, key = { it.name }) { pkg ->
                 PackageRow(
                     pkg = pkg,
-                    core = pkg.name in pacman.core,
-                    state = pacman.states[pkg.name] ?: JobState.Idle,
-                    onInstall = { act { pacman.install(pkg) } },
-                    onRemove = { act { pacman.remove(pkg.name) } },
+                    core = pkg.name in dnf.core,
+                    state = dnf.states[pkg.name] ?: JobState.Idle,
+                    onInstall = { act { dnf.install(pkg) } },
+                    onRemove = { act { dnf.remove(pkg.name) } },
                 )
             }
         }

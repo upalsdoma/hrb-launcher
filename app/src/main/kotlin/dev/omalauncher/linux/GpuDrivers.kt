@@ -7,7 +7,7 @@ import java.nio.file.LinkOption
 
 /**
  * Mali keeps the PanVK-kbase blob. Adreno 6xx and newer get Turnip built for
- * KGSL, which is what Android exposes at /dev/kgsl-3d0; Arch's own Mesa talks
+ * KGSL, which is what Android exposes at /dev/kgsl-3d0; Fedora's stock Mesa talks
  * to DRM and would not see that node. Older Adreno GPUs are not offered:
  * Turnip cannot pass its probe there, and the install would still download.
  */
@@ -16,7 +16,7 @@ internal enum class GpuKind { MALI, TURNIP }
 internal sealed interface DriverPayload {
     data class RawLibrary(val sha256: String) : DriverPayload
 
-    data class ArchPackage(
+    data class PackageTar(
         val packageSha256: String,
         val member: String,
         val librarySha256: String,
@@ -31,7 +31,7 @@ internal data class GpuDriver(
     val url: String,
     val payload: DriverPayload,
     val driverPath: String,
-    /** Under /usr/local, which pacman does not own. The loader still finds it while the file exists. */
+    /** Under /usr/local, which rpm does not own. The loader still finds it while the file exists. */
     val icdPath: String,
     val apiVersion: String,
     /**
@@ -39,7 +39,7 @@ internal data class GpuDriver(
      * /usr/local/omalauncher-mesa. Stock Mesa clears Zink when Wayland DRM
      * init fails, then the shm buffer stays black; that happens on every GPU
      * here, Mali included. The override keeps Zink set. The two paths select
-     * the patched libEGL and its matching zink, not Arch's.
+     * the patched libEGL and its matching zink, not the stock ones.
      */
     val openGlEnv: List<String> = listOf(
         "MESA_LOADER_DRIVER_OVERRIDE=zink",
@@ -58,12 +58,12 @@ internal data class GpuDriver(
     val librarySha256: String
         get() = when (val payload = payload) {
             is DriverPayload.RawLibrary -> payload.sha256
-            is DriverPayload.ArchPackage -> payload.librarySha256
+            is DriverPayload.PackageTar -> payload.librarySha256
         }
 }
 
-/** Mesa's CPU Vulkan driver, from Arch's vulkan-swrast. */
-internal const val LAVAPIPE_ICD = "/usr/share/vulkan/icd.d/lvp_icd.json"
+/** Mesa's CPU Vulkan driver, from Fedora's mesa-vulkan-drivers. Fedora names the file for the architecture. */
+internal const val LAVAPIPE_ICD = "/usr/share/vulkan/icd.d/lvp_icd.aarch64.json"
 
 /**
  * Software rendering. VK_ICD_FILENAMES and VK_DRIVER_FILES name only lavapipe,
@@ -101,9 +101,9 @@ internal fun turnipSupports(model: String?): Boolean {
 }
 
 internal object GpuDrivers {
-    private val basePackages = listOf("mesa", "vulkan-icd-loader", "vulkan-tools", "mesa-utils")
+    private val basePackages = listOf("mesa-libGL", "mesa-vulkan-drivers", "vulkan-loader", "vulkan-tools", "mesa-demos")
 
-    /** Removed on the way out. A previous install wrote Mali's manifest on pacman's path. */
+    /** Removed on the way out. A previous install wrote Mali's manifest on rpm's path. */
     const val LEGACY_MALI_ICD = "/usr/share/vulkan/icd.d/panfrost_icd.aarch64.json"
 
     /**
@@ -126,7 +126,7 @@ internal object GpuDrivers {
     /**
      * Patched Mesa 26.2.4 (scripts/mesa/0001-egl-wayland-keep-zink-on-shm.patch and 0002-zink-acquire-swapchain-resolve-before-use.patch).
      * The tar is staged into the guest from the APK before [installScript] runs.
-     * Not on the default linker path, so software mode keeps Arch's Mesa.
+     * Not on the default linker path, so software mode keeps Fedora's stock Mesa.
      */
     const val MESA_ZINK_BUNDLE = "/usr/local/share/omalauncher/mesa-zink.tar.xz"
     const val MESA_ZINK_LIB = "/usr/local/omalauncher-mesa/lib/libEGL_mesa.so"
@@ -161,9 +161,9 @@ internal object GpuDrivers {
         label = "Adreno",
         // The .so needs libSPIRV-Tools.so and libxcb-keysyms.so.1, which mesa does not always pull in.
         packages = basePackages + listOf("spirv-tools", "xcb-util-keysyms"),
-        // lfdevs turnip-26.3.0-devel-20260824, the Arch aarch64 vulkan-freedreno package (KGSL, glibc).
+        // lfdevs turnip-26.3.0-devel-20260824, an aarch64 vulkan-freedreno tar (KGSL, glibc): tar extracts it as is.
         url = "https://github.com/lfdevs/mesa-for-android-container/releases/download/turnip-26.3.0-devel-20260824/vulkan-freedreno-1-26.3.0-1-aarch64.pkg.tar.xz",
-        payload = DriverPayload.ArchPackage(
+        payload = DriverPayload.PackageTar(
             packageSha256 = "9824514d7180402d936f83f4ad422f338b7df31ff2804eab8a0badb13ee44a77",
             member = "usr/lib/libvulkan_freedreno.so",
             librarySha256 = "d7e22a8be00e94482a0bfc7b769f4c7c9b03573532f3257c42242d1502e9f69f",
@@ -179,7 +179,7 @@ internal object GpuDrivers {
     }
 
     fun installScript(driver: GpuDriver): String {
-        return pacmanInstall(driver.packages) + " && " + fetch(driver) + " && " + mesaZinkScript()
+        return dnfInstall(driver.packages) + " && " + fetch(driver) + " && " + mesaZinkScript()
     }
 
     fun mesaZinkScript(): String {
@@ -190,7 +190,7 @@ internal object GpuDrivers {
         val libOk = "echo '$MESA_ZINK_LIB_SHA256  $MESA_ZINK_LIB' | sha256sum -c -"
         val stamp = shellQuote(MESA_ZINK_STAMP)
         // Refuse a member that leaves the prefix or walks up. Then extract.
-        // Arch's tar is GNU tar. It has no --no-absolute-names (that flag is
+        // Fedora's tar is GNU tar. It has no --no-absolute-names (that flag is
         // bsdtar) and exits 64 before unpacking. GNU tar already strips a
         // leading slash unless --absolute-names is set, which this script
         // does not pass.
@@ -227,7 +227,7 @@ internal object GpuDrivers {
     private fun fetch(driver: GpuDriver): String {
         val download = when (val payload = driver.payload) {
             is DriverPayload.RawLibrary -> rawDownload(driver, payload)
-            is DriverPayload.ArchPackage -> packageDownload(driver, payload)
+            is DriverPayload.PackageTar -> packageDownload(driver, payload)
         }
         return """
             { echo '${driver.librarySha256}  ${driver.driverPath}' | sha256sum -c - 2>/dev/null || { $download; }; } &&
@@ -251,7 +251,7 @@ internal object GpuDrivers {
         return guarded(body)
     }
 
-    private fun packageDownload(driver: GpuDriver, payload: DriverPayload.ArchPackage): String {
+    private fun packageDownload(driver: GpuDriver, payload: DriverPayload.PackageTar): String {
         requireSafeMember(payload.member)
         val pkg = "/tmp/omalauncher-gpu.pkg.tar.xz"
         val dir = "/tmp/omalauncher-gpu-extract"

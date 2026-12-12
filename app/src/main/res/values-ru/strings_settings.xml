@@ -22,13 +22,13 @@
     <string name="settings_linux_installing">установка · %1$s</string>
     <string name="settings_linux_failed">установка остановлена · повторить</string>
     <string name="settings_linux_removing">удаление…</string>
-    <string name="settings_linux_not_installed">не установлен · установите Arch Linux для терминальных приложений и агентов</string>
+    <string name="settings_linux_not_installed">не установлен · установите Fedora для терминальных приложений и агентов</string>
     <string name="settings_agents">ИИ-агенты</string>
     <string name="settings_agents_default">по умолчанию: %1$s</string>
     <string name="settings_agents_install">установить Claude Code, OpenCode, …</string>
     <string name="settings_needs_linux">нужен linux</string>
     <string name="settings_packages">пакеты</string>
-    <string name="settings_packages_subtitle">Linux-приложения и инструменты из pacman и AUR</string>
+    <string name="settings_packages_subtitle">установка приложений и инструментов Linux через dnf</string>
     <string name="settings_home_app">лаунчер по умолчанию</string>
     <string name="settings_home_app_subtitle">сделать Omalauncher главным экраном</string>
     <string name="settings_local_network">локальная сеть</string>
@@ -37,6 +37,8 @@
     <string name="settings_permissions_subtitle">микрофон, местоположение, файлы, …</string>
 
     <string name="permissions_title">разрешения</string>
+    <string name="permissions_all_files">все файлы</string>
+    <string name="permissions_all_files_uses">всё хранилище телефона как %1$s · linux, «Файлы» и агенты читают и пишут в любую папку; без этого — только файлы, созданные самим linux</string>
     <string name="permissions_folders_title">папки телефона</string>
     <string name="permissions_folders_about">папки с фото, загрузками и документами для linux: в Файлах, а для агентов и скриптов — через omalauncher</string>
     <string name="permissions_folders_sdcard">то, что linux сохраняет в %1$s/Download или %1$s/Documents, видят и другие приложения</string>

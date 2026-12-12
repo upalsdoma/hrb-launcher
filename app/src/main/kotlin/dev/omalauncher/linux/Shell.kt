@@ -12,16 +12,19 @@ import kotlinx.coroutines.withContext
 fun shellQuote(s: String) = shQuote(s)
 
 /**
- * [refresh] re-downloads the package databases even if pacman thinks they're current: mirrors lag each other, and a
- * database from one names versions another no longer has.
+ * [refresh] re-downloads Fedora's metadata even if dnf thinks it's current: mirrors lag each other, and metadata
+ * from one mirror names versions another no longer has.
  */
-fun pacmanInstall(
+fun dnfInstall(
     packages: Collection<String>,
     refresh: Boolean = false,
-) = "pacman -Sy${if (refresh) "y" else ""}u --noconfirm --needed ${packages.joinToString(" ") { shellQuote(it) }} && $CLEAN_PACMAN_CACHE"
+) = "dnf -y ${if (refresh) "--refresh " else ""}install ${packages.joinToString(" ") { shellQuote(it) }} && $CLEAN_DNF_CACHE"
 
-/** `pacman -Scc --noconfirm` answers its "remove all?" prompt with the default, No, so delete directly. */
-const val CLEAN_PACMAN_CACHE = "rm -rf /var/cache/pacman/pkg/*"
+/**
+ * The packages a job downloaded, not the metadata: dnf keeps that to answer the next search or install without a
+ * download of its own.
+ */
+const val CLEAN_DNF_CACHE = "dnf -y clean packages >/dev/null 2>&1 || true"
 
 sealed interface JobState {
     data object Idle : JobState
@@ -166,7 +169,10 @@ suspend fun Proot.trackedJob(
             publish(JobState.Working(action, emptyList()))
             val first = runJob(script) { publish(JobState.Working(action, it)) }
             val result =
-                if (!first.first && Mirrors.downloadFailed(first.second.toList()) && Mirrors.rotate(rootfs, first.second.toList())) {
+                if (!first.first && Dnf.downloadFailed(first.second.toList())) {
+                    // Fedora's dnf picks its own mirror through the metalink; there is no list to rotate. Dropping
+                    // the metadata makes the retry fetch it again, from another mirror.
+                    runJob("dnf -y clean all >/dev/null 2>&1")
                     runJob(script, first.second) { publish(JobState.Working(action, it)) }
                 } else {
                     first

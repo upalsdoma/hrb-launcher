@@ -21,7 +21,7 @@ import java.io.FileNotFoundException
 class Gpu(
     private val context: Context,
     private val proot: Proot,
-    private val pacman: Pacman,
+    private val dnf: Dnf,
 ) {
     private val prefs = LauncherData.prefs(context)
 
@@ -91,7 +91,7 @@ class Gpu(
         stageMesaBundle()
         retireLegacyManifest(driver)
         val script = GpuDrivers.installScript(driver) + " && " + GpuDrivers.probeScript(driver)
-        if (run(R.string.linux_job_installing, script, pacman.lock)) {
+        if (run(R.string.linux_job_installing, script, dnf.lock)) {
             activate(driver)
         } else {
             prefs.edit { putBoolean(WANTED, false) }

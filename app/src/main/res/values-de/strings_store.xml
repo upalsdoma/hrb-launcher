@@ -114,14 +114,14 @@
     <string name="store_added_panel">✓ in den gesten-einstellungen</string>
     <string name="store_added_keybar">✓ in deinem widgets-ordner</string>
 
-    <string name="store_needs_linux_app">braucht Linux: führt befehle in Arch aus und taucht deshalb erst in der app-übersicht auf, wenn du Linux in den einstellungen installierst</string>
-    <string name="store_needs_linux_widget">braucht Linux: führt befehle in Arch aus und wartet deshalb als platzhalter, bis du Linux in den einstellungen installierst</string>
+    <string name="store_needs_linux_app">braucht Linux: führt befehle in Fedora aus und taucht deshalb erst in der app-übersicht auf, wenn du Linux in den einstellungen installierst</string>
+    <string name="store_needs_linux_widget">braucht Linux: führt befehle in Fedora aus und wartet deshalb als platzhalter, bis du Linux in den einstellungen installierst</string>
 
-    <!-- %1$s lists them by package manager, like "pacman: jq, curl; aur: yay". -->
+    <!-- %1$s lists them by package manager, like "dnf: jq, curl". -->
     <string name="store_installs_packages">installiert pakete: %1$s</string>
     <string name="store_packages_none">keine</string>
     <string name="store_runs_no_commands">führt keine befehle aus</string>
-    <string name="store_runs_commands">führt diese befehle in Arch aus:</string>
+    <string name="store_runs_commands">führt diese befehle in Fedora aus:</string>
 
     <!-- What's happening to an entry, while it is. -->
     <string name="store_installing">wird installiert…</string>
@@ -145,7 +145,7 @@
     <string name="store_shared_unnamed_widget">ein widget</string>
     <!-- %1$s is its version and size when it says them, like " · v1.2 · 4x2", or nothing; %2$.1f its size in kilobytes. -->
     <string name="store_shared_info">mit dir geteilt%1$s · %2$.1f KB</string>
-    <string name="store_shared_warning">Füg es nur hinzu, wenn du dem Absender vertraust. Es führt die Befehle unten als du in Arch aus und kommt an deine Dateien und ins Netz.</string>
+    <string name="store_shared_warning">Füg es nur hinzu, wenn du dem Absender vertraust. Es führt die Befehle unten als du in Fedora aus und kommt an deine Dateien und ins Netz.</string>
     <!-- %1$d is the version of the widget language it needs. -->
     <string name="store_shared_needs_newer">braucht einen neueren launcher (owl %1$d); aktualisier den launcher, dann klappt\'s</string>
     <!-- %1$s is its name. -->

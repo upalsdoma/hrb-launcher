@@ -221,8 +221,12 @@ internal const val HANDLER_IF = "if in a handler"
 
 internal const val HANDLER_LET = "let in a handler"
 
-/** Names end up in a shell command, so the pattern is strict. */
-internal val MANAGERS = mapOf("pacman" to Regex("[a-z0-9@_+][a-z0-9@._+-]*"))
+/** Names end up in a shell command, so the pattern is strict; `pacman` stays for widgets written before the port. */
+internal val MANAGERS =
+    mapOf(
+        "dnf" to Regex("[a-z0-9@_+][a-z0-9@._+-]*"),
+        "pacman" to Regex("[a-z0-9@_+][a-z0-9@._+-]*"),
+    )
 
 internal val HANDLER_PARAMS =
     mapOf(

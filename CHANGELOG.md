@@ -6,6 +6,14 @@ Dates are when the build was uploaded to Play.
 
 ## Unreleased
 
+- Linux is Fedora now: setup downloads Fedora 45's WSL base image (checked against its sha256) and its
+  packages come from Fedora's own repositories with dnf. The packages setup, updates, the GPU drivers and the
+  agent's guide follow: `dnf` in place of `pacman`, and no AUR. Widgets that declare
+  `requires { pacman: [...] }` keep working; new ones say `requires { dnf: [...] }`.
+  An Arch install from before this version can't become Fedora's, so it starts over (files in
+  `/sdcard` are untouched).
+- Storage: with all files access (settings › permissions) Linux's `/sdcard` is the phone's whole storage, as
+  Termux sees it, and Files and agents reach every folder; without it, as before.
 - The store takes widgets, faces and apps up to 1.5 MB instead of 1 MB, and so does the
   computer link's put.
 

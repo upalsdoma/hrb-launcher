@@ -7,43 +7,56 @@ import java.io.File
 import kotlin.io.path.createTempDirectory
 
 class SystemUpdatesTest {
-    /** A check killed mid-sync leaves its lock; the next one clears it rather than failing on it until Linux restarts (#322). */
-    @Test fun checkClearsALockNoPacmanHolds() {
+    private fun check(
+        dir: File,
+        script: String,
+        path: File,
+    ): String {
+        val process = ProcessBuilder("sh", "-c", script.replace("/tmp/omalauncher-updates", dir.path)).redirectErrorStream(true)
+        process.environment()["PATH"] = "${path.path}:${System.getenv("PATH")}"
+        return process.start().inputStream.bufferedReader().use { it.readText() }
+    }
+
+    @Test fun checkJoinsNewVersionsWithInstalledOnes() {
         val dir = createTempDirectory("updates").toFile()
-        val t = File(dir, "omalauncher-updates")
         val bin = File(dir, "bin").apply { mkdirs() }
-        // pacman as it behaves: -Sy fails on a lock, otherwise takes and drops it.
-        File(bin, "pacman").apply {
+        File(bin, "dnf").apply {
             writeText(
                 """
                 #!/bin/sh
-                case "${'$'}1" in
-                  -Sy) [ -e "$t/db.lck" ] && exit 1; exit 0 ;;
-                  -Qu) echo 'bash 5.3-1 -> 5.3-2' ;;
+                case "${'$'}*" in
+                  *makecache*) exit 0 ;;
+                  *--upgrades*) printf 'bash 5.3-2\ncurl 8.2-2\n' ;;
                 esac
+                exit 0
                 """.trimIndent(),
             )
             setExecutable(true)
         }
-        val pgrep = File(bin, "pgrep").apply { writeText(""); setExecutable(true) }
-        fun check(): String {
-            val script = SystemUpdates.CHECK_SCRIPT.replace("/tmp/omalauncher-updates", t.path)
-            val process = ProcessBuilder("sh", "-c", script).redirectErrorStream(true)
-            process.environment()["PATH"] = "${bin.path}:${System.getenv("PATH")}"
-            return process.start().inputStream.bufferedReader().use { it.readText() }
+        // jq is installed and unchanged: it isn't an upgrade, so it isn't in dnf's list.
+        File(bin, "rpm").apply {
+            writeText("#!/bin/sh\nprintf 'bash 5.3-1\\ncurl 8.2-1\\njq 1.8-1\\n'\n")
+            setExecutable(true)
         }
 
-        t.mkdirs()
-        File(t, "db.lck").writeText("")
-        pgrep.writeText("#!/bin/sh\nexit 1\n")
-        assertTrue(check().startsWith("#pacman\nbash 5.3-1 -> 5.3-2\n"))
-        assertTrue("stale lock left", !File(t, "db.lck").exists())
+        val out = check(dir, SystemUpdates.CHECK_SCRIPT, bin)
 
-        // A pacman that's running may hold it: that lock stays.
-        File(t, "db.lck").writeText("")
-        pgrep.writeText("#!/bin/sh\nexit 0\n")
-        assertEquals("#pacman-error\n#mise\n", check().substringBefore("{"))
-        assertTrue("a held lock went", File(t, "db.lck").exists())
+        assertTrue(out, out.startsWith("#dnf\nbash 5.3-1 -> 5.3-2\ncurl 8.2-1 -> 8.2-2\n"))
+        assertEquals("#mise\n", out.substringAfter("#mise"))
+        dir.deleteRecursively()
+    }
+
+    @Test fun aCheckThatCantReachAMirrorSaysSo() {
+        val dir = createTempDirectory("updates").toFile()
+        val bin = File(dir, "bin").apply { mkdirs() }
+        File(bin, "dnf").apply {
+            writeText("#!/bin/sh\nexit 1\n")
+            setExecutable(true)
+        }
+
+        val out = check(dir, SystemUpdates.CHECK_SCRIPT, bin)
+
+        assertTrue(out, out.startsWith("#dnf-error\n"))
         dir.deleteRecursively()
     }
 }

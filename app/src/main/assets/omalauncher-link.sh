@@ -109,7 +109,7 @@ case $verb in
     synctheme=false syncbg=
     case $allowed in *'"theme":true'*) synctheme=true ;; esac
     case $allowed in *'"background":true'*) syncbg=1 ;; esac
-    enable -f /usr/lib/bash/sleep sleep 2>/dev/null
+    enable -f /usr/lib/bash/sleep sleep 2>/dev/null || enable -f /usr/lib64/bash/sleep sleep 2>/dev/null
     theme= source= bg= widgets= key= links= allowedlinks=
     for ((i = 0; i < 150; i++)); do
       theme= source= bg= widgets= links=

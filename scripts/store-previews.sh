@@ -110,7 +110,7 @@ webp() {
 }
 
 LINUX=0
-adb shell "test -d /data/data/dev.omalauncher/files/arch/usr/bin" && LINUX=1
+adb shell "test -d /data/data/dev.omalauncher/files/fedora/usr/bin" && LINUX=1
 [ "$LINUX" = 1 ] || echo "no Linux on this device: entries that run commands are skipped (draw a demo copy of them)" >&2
 
 demo() {

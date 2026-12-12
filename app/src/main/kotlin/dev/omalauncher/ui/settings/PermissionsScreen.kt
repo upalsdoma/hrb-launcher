@@ -26,6 +26,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import dev.omalauncher.net.LocalNetwork
 import dev.omalauncher.R
+import dev.omalauncher.storage.PhoneStorage
 import dev.omalauncher.system.ScreenLock
 import dev.omalauncher.Runtime
 import dev.omalauncher.system.declares
@@ -81,6 +82,7 @@ fun PermissionsScreen(
             .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
 
     val askMic = rememberAskPermission(Manifest.permission.RECORD_AUDIO, then = answered)
+    val askStorage = rememberAskPermission(Manifest.permission.READ_EXTERNAL_STORAGE, then = answered)
     val askLocation = rememberAskPermission(Manifest.permission.ACCESS_COARSE_LOCATION, then = answered)
     val askCalendar = rememberAskPermission(Manifest.permission.READ_CALENDAR, then = answered)
     val askCallLog = rememberAskPermission(Manifest.permission.READ_CALL_LOG, then = answered)
@@ -101,6 +103,16 @@ fun PermissionsScreen(
         val notifications = context.getSystemService(NotificationManager::class.java)
         val rows =
             listOfNotNull(
+                Permission(
+                    R.string.permissions_all_files,
+                    stringResource(R.string.permissions_all_files_uses, PhoneStorage.GUEST),
+                    PhoneStorage.allFiles(context),
+                    turnOn = {
+                        // Android 10 asks in a dialog; 11 and newer only on its own all-files page.
+                        if (PhoneStorage.supported()) runCatching { context.startActivity(PhoneStorage.settings(context)) } else askStorage()
+                    },
+                    turnOff = { runCatching { context.startActivity(PhoneStorage.settings(context)) } },
+                ),
                 Permission(
                     R.string.permissions_mic,
                     stringResource(R.string.permissions_mic_uses),

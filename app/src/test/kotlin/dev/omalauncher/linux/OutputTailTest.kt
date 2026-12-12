@@ -6,7 +6,7 @@ import org.junit.Test
 class OutputTailTest {
     private fun tail(output: String) = OutputTail().also { t -> forEachOutputLine(output.reader()) { t.add(it) } }.toList()
 
-    /** curl, pacman and mise redraw their progress with carriage returns; only the latest state stays. */
+    /** curl, dnf and mise redraw their progress with carriage returns; only the latest state stays. */
     @Test fun progressRedrawsInPlace() {
         assertEquals(
             listOf("downloading", "100% done", "installed"),

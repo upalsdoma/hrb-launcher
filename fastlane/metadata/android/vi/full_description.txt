@@ -1,4 +1,4 @@
-Omalauncher là màn hình chính dễ dùng với bàn phím, mang phong cách của Omarchy lên Android và có thể chạy cả một hệ thống Arch Linux ARM đầy đủ bên cạnh các ứng dụng trên điện thoại.
+Omalauncher là màn hình chính dễ dùng với bàn phím, mang phong cách của Omarchy lên Android và có thể chạy cả một hệ thống Fedora đầy đủ bên cạnh các ứng dụng trên điện thoại.
 
 CHỦ ĐỀ
 Chọn trong 22 chủ đề Omarchy: Tokyo Night, Catppuccin, Gruvbox, Nord, Rose Pine, Kanagawa, Everforest và nhiều chủ đề khác. Mỗi chủ đề tô màu toàn bộ launcher và đi kèm hình nền riêng, có thể dùng làm cả hình nền động.
@@ -10,11 +10,11 @@ MÀN HÌNH CHÍNH, TIỆN ÍCH VÀ TIỆN ÍCH TOÀN MÀN HÌNH
 • Cửa hàng với tiện ích, tiện ích toàn màn hình, ứng dụng nhỏ và trò chơi, viết bằng một ngôn ngữ nhỏ, mở mà bạn có thể tự chỉnh sửa
 • Danh sách ứng dụng có tìm kiếm cho mọi ứng dụng Android của bạn
 
-ARCH LINUX (KHÔNG BẮT BUỘC)
-Launcher vẫn hoạt động khi không có Linux. Nếu bạn muốn, Omalauncher sẽ tải xuống Arch Linux ARM và chạy bằng proot, không cần root.
+FEDORA (KHÔNG BẮT BUỘC)
+Launcher vẫn hoạt động khi không có Linux. Nếu bạn muốn, Omalauncher sẽ tải xuống Fedora và chạy bằng proot, không cần root.
 • Ứng dụng Linux mở trong cửa sổ riêng, mỗi cửa sổ có thẻ riêng trong Gần đây
 • Omalauncher là compositor Wayland, nên các ứng dụng đồ họa như foot cũng chạy được
-• Tìm và cài đặt gói từ Arch Linux ARM và AUR
+• Tìm và cài đặt gói từ Fedora
 • Tiện ích terminal chạy lệnh ngay trên màn hình chính
 • Tệp, trình quản lý tệp cho thư mục home của Linux và các thư mục điện thoại bạn chọn: sao chép, di chuyển, đổi tên, xóa, mở và chia sẻ tệp
 • Chủ đề của bạn cũng được áp dụng cho ứng dụng Linux
@@ -34,4 +34,4 @@ English, Bahasa Indonesia, Español, Português, Deutsch, 简体中文, Русс
 QUYỀN RIÊNG TƯ
 Không tài khoản, không quảng cáo, không theo dõi. Omalauncher chỉ kết nối internet để tải xuống chủ đề, tiện ích, thời tiết và, nếu bạn chọn, Linux cùng các gói của nó.
 
-Omalauncher là dự án độc lập, không liên kết với Omarchy hay Arch Linux.
+Omalauncher là dự án độc lập, không liên kết với Omarchy hay Fedora.

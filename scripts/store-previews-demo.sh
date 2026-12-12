@@ -581,7 +581,7 @@ script backup-dotfiles "copy ~/.config to the backup folder" 'rsync -a --delete 
 script clean-downloads "delete downloads older than 30 days" 'find ~/Downloads -type f -mtime +30 -delete' 9
 script pull-repos "git pull every repo in ~/Projects" 'for d in ~/Projects/*/; do git -C "$d" pull --ff-only; done' 0
 script serve-here "share this folder on port 8000" 'exec python -m http.server 8000' 16
-script update-system "pacman -Syu, then trim the package cache" 'pacman -Syu && paccache -rk1' 5
+script update-system "dnf upgrade, then trim the package cache" 'dnf -y upgrade && dnf -y clean packages' 5
 
 # jrpixel666's layout-saver: a layout saved four times this week and uploaded, the tile itself
 # the one widget added since. The helper's own files are ignored, so only widgets count as unsaved.
@@ -732,11 +732,11 @@ cat > /usr/local/bin/fastfetch <<'EOF'
 row() { printf '\033[1;36m%-16s%s\033[0m%s\n' "$1" "$2" "${3:+: $3}"; }
 printf '\033[1;36m%-16s\033[1mroot\033[0m@\033[1;36mlocalhost\033[0m\n' '      /\'
 printf '\033[1;36m%-16s\033[0m--------------\n' '     /  \'
-row '    /\   \' OS 'Arch Linux ARM aarch64'
+row '    /\   \' OS 'Fedora Linux 45 aarch64'
 row '   /      \' Host 'Omalauncher (Android 15)'
 row '  /   ,,   \' Kernel 'Linux 6.1.99-android14'
 row ' /   |  |  -\' Uptime '3 days, 4 hours'
-row "/_-''    ''-_\\" Packages '418 (pacman)'
+row "/_-''    ''-_\\" Packages '418 (rpm)'
 row '' Shell 'bash 5.3.3'
 row '' Terminal 'omalauncher'
 row '' CPU '8 cores @ 2.80 GHz'

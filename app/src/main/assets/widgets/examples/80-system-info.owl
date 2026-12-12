@@ -4,9 +4,9 @@ widget "system" {
   size: 6x3
   minSize: 3x2
 
-  requires { pacman: ["procps-ng", "fastfetch"] }
+  requires { dnf: ["procps-ng", "fastfetch"] }
 
-  source info = cmd("printf '{\"kernel\":\"%s\",\"packages\":%s,\"up\":\"%s\"}' \"$(uname -r | cut -d- -f1)\" \"$(pacman -Q | wc -l)\" \"$(uptime -p | sed 's/up //')\"") every 10m json
+  source info = cmd("printf '{\"kernel\":\"%s\",\"packages\":%s,\"up\":\"%s\"}' \"$(uname -r | cut -d- -f1)\" \"$(rpm -qa | wc -l)\" \"$(uptime -p | sed 's/up //')\"") every 10m json
 
   onTap: terminal("fastfetch")
 

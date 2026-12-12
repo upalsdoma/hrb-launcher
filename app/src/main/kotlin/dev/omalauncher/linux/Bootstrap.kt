@@ -33,16 +33,25 @@ import java.util.zip.GZIPInputStream
 import kotlin.concurrent.thread
 
 private const val TAG = "bootstrap"
-private const val ROOTFS_URL = "http://os.archlinuxarm.org/os/ArchLinuxARM-aarch64-latest.tar.gz"
-private const val TARBALL = "ArchLinuxARM-aarch64-latest.tar.gz"
+/**
+ * Fedora publishes no flat rootfs tarball for phones, but the WSL base image is one: a gzipped tar of the whole
+ * system, systemd and all, which proot runs like any other. Pinned to a release, so the file never moves under a
+ * download that resumes.
+ */
+private const val FEDORA_RELEASE = "45"
+private const val ROOTFS_URL =
+    "https://dl.fedoraproject.org/pub/fedora/linux/releases/$FEDORA_RELEASE/Container/aarch64/images/Fedora-WSL-Base-$FEDORA_RELEASE-1.4.aarch64.wsl"
+private const val TARBALL = "Fedora-WSL-Base-$FEDORA_RELEASE-1.4.aarch64.wsl"
+private const val ROOTFS_BYTES = 156_364_295L
+private const val ROOTFS_SHA256 = "9a25779562113c10ce8f480857217d52f6a386cee2301752d2a34a320e8fd35c"
 
 private const val NETWORK_TRIES = 3
 
 private const val FORK_CHECK_SECONDS = 30L
 
-private const val TARBALL_SPACE = 900_000_000L
+private const val TARBALL_SPACE = 400_000_000L
 
-private const val SYSTEM_SPACE = 2_100_000_000L
+private const val SYSTEM_SPACE = 2_600_000_000L
 
 private class NoRetry(
     message: String,
@@ -56,23 +65,23 @@ private fun Throwable.outOfSpace() =
 
 private fun gigabytes(bytes: Long) = "%.1f GB".format(bytes / 1e9)
 
+/** Fedora's names for what upstream's Arch image installs as `ttf-dejavu`, `fd`, `ttf-nerd-fonts-symbols-mono` and so on. */
 private val PACKAGES =
     listOf(
-        "foot", "ttf-dejavu", "btop", "fastfetch", "ttf-jetbrains-mono", "ttf-nerd-fonts-symbols-mono",
-        "neovim", "starship", "eza", "bat", "fd", "ripgrep", "fzf", "zoxide", "tmux", "gum", "jq", "tealdeer",
-        "man-db", "less", "dua-cli", "inxi", "whois", "git", "bash-completion", "pulseaudio", "pulseaudio-alsa", "micro",
-        // What scripts and the Arch wiki take for granted: `hostname`, and `sudo -u` to run a service as its own user
-        // (`su postgres` says the account expired, as Arch locks system accounts).
-        "inetutils", "sudo",
+        "foot", "dejavu-sans-mono-fonts", "dejavu-sans-fonts", "dejavu-serif-fonts", "btop", "fastfetch",
+        "jetbrains-mono-fonts-all", "google-noto-color-emoji-fonts", "powerline-fonts",
+        "neovim", "eza", "bat", "fd-find", "ripgrep", "fzf", "zoxide", "tmux", "gum", "jq",
+        "man-db", "less", "dua-cli", "inxi", "whois", "git", "bash-completion", "pulseaudio", "pulseaudio-utils",
+        "alsa-plugins-pulseaudio", "micro",
+        // What scripts take for granted: `hostname`, `sudo -u` to run a service as its own user, `pgrep` for the
+        // updater, and xkbcli, which the terminal's keymap is compiled with.
+        "hostname", "sudo", "procps-ng", "findutils", "gawk", "libxkbcommon-utils", "curl", "tar", "xz",
     )
 
-/** Omarchy's Winamp-style player; not in Arch's ARM repos, but upstream ships an arm64 build. */
+/** Omarchy's Winamp-style player; not in Fedora's repositories, but upstream ships an arm64 build. */
 private const val CLIAMP_VERSION = "v2.3.0"
 private const val CLIAMP_URL = "https://github.com/bjarneo/cliamp/releases/download/$CLIAMP_VERSION/cliamp-linux-arm64"
 private const val CLIAMP_SHA256 = "827b4aa879feecab33ea621dc1460c60ffa765c210b5046d679ce5a4073d2b32"
-
-/** Firmware and kernel modules are useless under proot; pacman never unpacks them. */
-private const val NO_EXTRACT = "NoExtract = usr/lib/firmware/* usr/lib/modules/*"
 
 val CORE_PACKAGES = PACKAGES.toSet()
 
@@ -123,7 +132,7 @@ class Bootstrap(
     private val context: Context,
     private val proot: Proot,
     private val agents: AgentStore,
-    private val pacman: Pacman,
+    private val dnf: Dnf,
     private val provisioner: Provisioner,
 ) {
     private val _state = MutableStateFlow<LinuxState>(LinuxState.Checking)
@@ -160,21 +169,15 @@ class Bootstrap(
                 checkForks()
             },
             Step("machine-id-1", Stage.Configure, R.string.linux_step_configure, network = false) { writeMachineId() },
-            Step("keyring-1", Stage.Configure, R.string.linux_step_keyring, network = false) {
-                guest("pacman-key --init && pacman-key --populate archlinuxarm")
-            },
-            // The ALARM image ships a kernel and firmware (~1 GB, split into sub-packages) we can't use.
-            Step("no-kernel-1", Stage.Configure, R.string.linux_step_no_kernel, network = false) {
-                guest("pacman -Rdd --noconfirm linux-aarch64 \$(pacman -Qq | grep ^linux-firmware); true")
-            },
+            // rpm verifies Fedora's signatures with the keys in /etc/pki/rpm-gpg, which the image ships; dnf imports
+            // them by itself on the first install, so there is no keyring step, as Arch's image needed.
             Step("packages-2", Stage.Packages, R.string.linux_step_packages, network = true) {
                 try {
-                    guest(pacmanInstall(PACKAGES, refresh = true))
+                    guest(dnfInstall(PACKAGES, refresh = true))
                 } catch (e: IllegalStateException) {
-                    if (Mirrors.downloadFailed(log.toList())) {
-                        Mirrors.rotate(proot.rootfs, log.toList())
-                        Mirrors.clearSyncDatabases(proot.rootfs)
-                    }
+                    // Fedora's mirror is picked by the metalink, not a list we keep: dropping the metadata makes the
+                    // retry ask again, and a different mirror may answer.
+                    if (Dnf.downloadFailed(log.toList())) guest("dnf -y clean all")
                     throw e
                 }
             },
@@ -221,6 +224,20 @@ class Bootstrap(
             }
         }
 
+    /**
+     * Arch's rootfs, from before the port, can't be updated into Fedora's: its files are another system, and its
+     * package manager another. It goes, and Linux counts as not installed again, its setup a fresh one.
+     */
+    suspend fun discardArch() =
+        withContext(Dispatchers.IO) {
+            if (!File(proot.filesDir, "arch").exists()) return@withContext
+            Log.i(TAG, "the rootfs is Arch's, from before the port; setting up Fedora instead")
+            LauncherData.deleteTree(File(proot.filesDir, "arch"))
+            journal.reset()
+            choiceFile.delete()
+            _state.value = LinuxState.NotInstalled
+        }
+
     fun installedWhileStopped(): Boolean {
         if (!journal.setupComplete) return false
         _state.value = LinuxState.Installed
@@ -261,7 +278,7 @@ class Bootstrap(
         withContext(Dispatchers.IO) {
             _state.value = LinuxState.Removing
             backlog = emptyList()
-            pacman.lock.withLock {
+            dnf.lock.withLock {
                 try {
                     LauncherData.deleteTree(proot.rootfs)
                 } catch (e: Exception) {
@@ -327,7 +344,7 @@ class Bootstrap(
             for (step in todo) {
                 _updates.value = JobState.Working(step.label, emptyList())
                 try {
-                    pacman.lock.withLock { step.attempt() }
+                    dnf.lock.withLock { step.attempt() }
                     journal.mark(step.id)
                 } catch (e: Throwable) {
                     Log.w(TAG, "update step ${step.id} failed", e)
@@ -417,9 +434,29 @@ class Bootstrap(
             conn.disconnect()
         }
         checkCancelled()
+        verifyDownload(partial)
         check(partial.renameTo(target)) { text(R.string.linux_error_move_download) }
         validator.delete()
         return target
+    }
+
+    /**
+     * Fedora's image, as its release names it: a mirror serving something else, or a resume that joined a re-spun
+     * image, would otherwise extract into a system none of these steps expect.
+     */
+    private fun verifyDownload(file: File) {
+        if (file.length() != ROOTFS_BYTES) throw NoRetry(text(R.string.linux_error_image_mismatch))
+        val digest = MessageDigest.getInstance("SHA-256")
+        file.inputStream().use { input ->
+            val buf = ByteArray(1 shl 16)
+            while (true) {
+                checkCancelled()
+                val n = input.read(buf)
+                if (n < 0) break
+                digest.update(buf, 0, n)
+            }
+        }
+        if (digest.digest().hex() != ROOTFS_SHA256) throw NoRetry(text(R.string.linux_error_image_mismatch))
     }
 
     private fun download(
@@ -518,16 +555,13 @@ class Bootstrap(
         }
         File(root, "etc/hosts").writeText("127.0.0.1 localhost\n::1 localhost\n")
         File(root, "etc/locale.conf").writeText("LANG=C.UTF-8\n")
-        File(root, Mirrors.PATH).writeText(Mirrors.mirrorlist(Mirrors.ordered(Mirrors.country(context))))
-        // pacman drops privileges and uses Landlock for downloads; neither works under proot.
-        // Its low-speed timeout aborts big packages on slow phone connections, every retry.
-        val conf = File(root, "etc/pacman.conf")
-        conf.writeText(
-            conf
-                .readText()
-                .replace(Regex("(?m)^(DownloadUser|CheckSpace|DisableSandbox|DisableDownloadTimeout|NoExtract)\\b.*\n"), "")
-                .replaceFirst("[options]", "[options]\nDisableSandbox\nDisableDownloadTimeout\n$NO_EXTRACT"),
-        )
+        // Fedora's dnf reads its repositories from /usr/share/dnf5/repos.d, each with its own metalink, so there is
+        // no mirrorlist to write. What it recommends (btop suggests rocm-smi, for instance) is only more of the same
+        // on a phone, and the cache is dropped after every install anyway.
+        File(root, "etc/dnf/dnf.conf").apply {
+            parentFile?.mkdirs()
+            writeText("[main]\ninstall_weak_deps=False\nkeepcache=False\nmax_parallel_downloads=4\n")
+        }
     }
 
     /**
@@ -550,7 +584,7 @@ class Bootstrap(
     private fun compileKeymap() {
         guest(
             "xkbcli compile-keymap --layout us > /tmp/keymap.xkb || " +
-                "/usr/lib/xkbcommon/xkbcli-compile-keymap --layout us > /tmp/keymap.xkb",
+                "/usr/libexec/xkbcommon/xkbcli-compile-keymap --layout us > /tmp/keymap.xkb",
         )
         // Clients mmap the keymap and parse it as a C string.
         writeAtomically(proot.keymap, proot.hostFile("/tmp/keymap.xkb").readBytes() + 0)
@@ -592,7 +626,7 @@ class Bootstrap(
     /**
      * Runs a pipeline, the smallest guest command that forks. Some custom ROM kernels (4.14, with Android's cgroup v2
      * freezer backported but not its follow-up, upstream 05b289263772) make every fork of a traced process restart
-     * forever (#105), and the next step, pacman-key, would hang without a word. Such a phone gets an error naming the cause.
+     * forever (#105), and the next step, dnf, would hang without a word. Such a phone gets an error naming the cause.
      */
     private fun checkForks() {
         val process = proot.process("echo forks | cat").start()

@@ -1,17 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="linux_stage_download">arch linux をダウンロード</string>
+    <string name="linux_stage_download">fedora をダウンロード</string>
     <string name="linux_stage_extract">システムを展開</string>
-    <string name="linux_stage_configure">pacman を設定</string>
+    <string name="linux_stage_configure">dnf を設定</string>
     <string name="linux_stage_packages">omarchy のアプリをインストール</string>
     <string name="linux_stage_agents">コーディングエージェントをインストール</string>
     <string name="linux_stage_agents_named">%1$s をインストール</string>
 
-    <string name="linux_step_download">Arch Linux ARM のダウンロード</string>
+    <string name="linux_step_download">Fedora のダウンロード</string>
     <string name="linux_step_configure">システムの設定</string>
     <string name="linux_step_forks">プログラムの起動確認</string>
-    <string name="linux_step_keyring">pacman キーリングの初期化</string>
-    <string name="linux_step_no_kernel">カーネルパッケージの削除</string>
     <string name="linux_step_packages">パッケージのインストール</string>
     <string name="linux_step_keymap">キーマップのコンパイル</string>
     <string name="linux_step_cliamp">cliamp のインストール</string>
@@ -40,7 +38,6 @@
 
     <string name="linux_job_installing">インストール中</string>
     <string name="linux_job_removing">削除中</string>
-    <string name="linux_job_building">ビルド中</string>
     <string name="linux_job_updating">更新中</string>
     <string name="linux_job_waiting">待機中</string>
     <string name="linux_job_checking">確認中</string>
@@ -71,10 +68,10 @@
     <string name="linux_agent_commandcode">commandcode.ai のエージェント</string>
 
     <string name="linux_welcome_title">ホーム画面に omarchy を</string>
-    <string name="linux_welcome_body">Omarchy のテーマと壁紙、Android アプリ、そしてホーム画面のウィジェット。Arch Linux を追加すると、ターミナルアプリとコーディングエージェントも使えます。追加は今すぐでも、あとから設定でもできます。</string>
+    <string name="linux_welcome_body">Omarchy のテーマと壁紙、Android アプリ、そしてホーム画面のウィジェット。Fedora を追加すると、ターミナルアプリとコーディングエージェントも使えます。追加は今すぐでも、あとから設定でもできます。</string>
     <string name="linux_welcome_linux">linux</string>
-    <string name="linux_welcome_choice">Arch Linux もセットアップする</string>
-    <string name="linux_welcome_choice_detail">ターミナルアプリ、エージェント、pacman · ダウンロード約 1 GB、空き容量 3 GB</string>
+    <string name="linux_welcome_choice">Fedora もセットアップする</string>
+    <string name="linux_welcome_choice_detail">ターミナルアプリ、エージェント、dnf · ダウンロード約 1 GB、空き容量 3 GB</string>
     <string name="linux_welcome_start">はじめる</string>
     <string name="linux_welcome_start_linux">linux もセットアップしてはじめる</string>
     <string name="linux_welcome_start_hint">テーマの壁紙を今すぐダウンロードし、Omarchy のほかのテーマ（約 70 MB）はバックグラウンドでダウンロードします。</string>
@@ -101,13 +98,13 @@
 
     <string name="linux_title">linux</string>
     <string name="linux_removing">linux を削除中…</string>
-    <string name="linux_offer_title">arch linux（任意）</string>
-    <string name="linux_offer_body">Linux アプリ、ターミナルウィジェット、コーディングエージェント、pacman、そして「ファイル」。ダウンロードは約 1 GB、空き容量は 3 GB 必要です。バックグラウンドでインストールされます。</string>
+    <string name="linux_offer_title">fedora（任意）</string>
+    <string name="linux_offer_body">Linux アプリ、ターミナルウィジェット、コーディングエージェント、dnf、そして「ファイル」。ダウンロードは約 1 GB、空き容量は 3 GB 必要です。バックグラウンドでインストールされます。</string>
     <string name="linux_install">linux をインストール</string>
     <plurals name="linux_install_with_agents">
         <item quantity="other">linux とエージェント %d 個をインストール</item>
     </plurals>
-    <string name="linux_arch">arch linux</string>
+    <string name="linux_arch">fedora</string>
     <string name="linux_installed_size">インストール済み · %1$s</string>
     <string name="linux_measuring">計測中…</string>
     <string name="linux_remove">linux を削除</string>
@@ -152,7 +149,7 @@
 
     <string name="packages_title">パッケージ</string>
     <string name="packages_search">パッケージを検索</string>
-    <string name="packages_intro">Arch Linux ARM のパッケージは pacman で、AUR のパッケージは yay でインストールします。インストール時にシステムも更新されるため、時間がかかることがあります。AUR のパッケージはユーザーが投稿したもので、このデバイス上でビルドされます。事前に aur.archlinux.org で PKGBUILD を確認してください。</string>
+    <string name="packages_intro">Fedora のパッケージは dnf で、Fedora 自身のリポジトリからインストールします。インストール時にシステムも更新されるため、時間がかかることがあります。</string>
     <string name="packages_loading">読み込み中…</string>
     <string name="packages_searching">検索中…</string>
     <string name="packages_installed">インストール済み（%1$d）</string>

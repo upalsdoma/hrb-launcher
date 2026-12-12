@@ -3,9 +3,9 @@
      screen (packages_), the licenses screen (licenses_), and the share activity (ShareInActivity). -->
 <resources>
     <!-- The phases of a fresh install, as the setup screen lists them. -->
-    <string name="linux_stage_download">pobierz arch linux</string>
+    <string name="linux_stage_download">pobierz fedora</string>
     <string name="linux_stage_extract">rozpakuj system</string>
-    <string name="linux_stage_configure">skonfiguruj pacman</string>
+    <string name="linux_stage_configure">skonfiguruj dnf</string>
     <string name="linux_stage_packages">zainstaluj aplikacje omarchy</string>
     <string name="linux_stage_agents">zainstaluj agentów kodujących</string>
     <!-- The last phase when coding agents were picked. %1$s: their names, comma-separated (Claude Code, Codex). -->
@@ -13,11 +13,9 @@
 
     <!-- What setup is doing right now, under its phase on the setup screen. Settings shows these lowercased while an
          update of an installed system runs them ("updating the system: installing packages…"). -->
-    <string name="linux_step_download">Pobieranie Arch Linux ARM</string>
+    <string name="linux_step_download">Pobieranie Fedora</string>
     <string name="linux_step_configure">Konfigurowanie systemu</string>
     <string name="linux_step_forks">Sprawdzanie, czy programy mogą się uruchamiać</string>
-    <string name="linux_step_keyring">Inicjowanie bazy kluczy pacmana</string>
-    <string name="linux_step_no_kernel">Usuwanie pakietów jądra</string>
     <string name="linux_step_packages">Instalowanie pakietów</string>
     <string name="linux_step_keymap">Kompilowanie mapy klawiszy</string>
     <!-- cliamp is a music player's name. -->
@@ -66,8 +64,6 @@
     <!-- What a job in the guest is doing, shown as "installing…" on its row. -->
     <string name="linux_job_installing">instalowanie</string>
     <string name="linux_job_removing">usuwanie</string>
-    <!-- An AUR package is compiled on the phone. -->
-    <string name="linux_job_building">budowanie</string>
     <string name="linux_job_updating">aktualizowanie</string>
     <!-- Waiting for another package job to finish. -->
     <string name="linux_job_waiting">oczekiwanie</string>
@@ -104,11 +100,11 @@
 
     <!-- The first-run screen. -->
     <string name="linux_welcome_title">omarchy na twoim ekranie głównym</string>
-    <string name="linux_welcome_body">Motywy i tapety Omarchy, twoje aplikacje na Androida i widżety na ekranie głównym. Arch Linux dodaje aplikacje terminalowe i agentów kodujących, teraz lub później w ustawieniach.</string>
+    <string name="linux_welcome_body">Motywy i tapety Omarchy, twoje aplikacje na Androida i widżety na ekranie głównym. Fedora dodaje aplikacje terminalowe i agentów kodujących, teraz lub później w ustawieniach.</string>
     <!-- A section heading, shown in capitals. -->
     <string name="linux_welcome_linux">linux</string>
-    <string name="linux_welcome_choice">skonfiguruj też Arch Linux</string>
-    <string name="linux_welcome_choice_detail">aplikacje terminalowe, agenci, pacman · ~1 GB do pobrania, 3 GB miejsca</string>
+    <string name="linux_welcome_choice">skonfiguruj też Fedora</string>
+    <string name="linux_welcome_choice_detail">aplikacje terminalowe, agenci, dnf · ~1 GB do pobrania, 3 GB miejsca</string>
     <string name="linux_welcome_start">start</string>
     <string name="linux_welcome_start_linux">start i konfiguracja linuksa</string>
     <string name="linux_welcome_start_hint">Pobiera teraz tapetę motywu, a pozostałe motywy Omarchy (około 70 MB) w tle.</string>
@@ -142,8 +138,8 @@
     <!-- Settings › linux. -->
     <string name="linux_title">linux</string>
     <string name="linux_removing">usuwanie linuksa…</string>
-    <string name="linux_offer_title">arch linux, opcjonalnie</string>
-    <string name="linux_offer_body">Aplikacje Linuksa, widżety terminala, agenci kodujący, pacman i Pliki. Około 1 GB do pobrania i 3 GB miejsca; instaluje się w tle.</string>
+    <string name="linux_offer_title">fedora, opcjonalnie</string>
+    <string name="linux_offer_body">Aplikacje Linuksa, widżety terminala, agenci kodujący, dnf i Pliki. Około 1 GB do pobrania i 3 GB miejsca; instaluje się w tle.</string>
     <string name="linux_install">zainstaluj linux</string>
     <plurals name="linux_install_with_agents">
         <item quantity="one">zainstaluj linux i %d agenta</item>
@@ -151,7 +147,7 @@
         <item quantity="many">zainstaluj linux i %d agentów</item>
         <item quantity="other">zainstaluj linux i %d agenta</item>
     </plurals>
-    <string name="linux_arch">arch linux</string>
+    <string name="linux_arch">fedora</string>
     <!-- %1$s: the size on disk, like 2.1 GB, or "measuring…". -->
     <string name="linux_installed_size">zainstalowano · %1$s</string>
     <string name="linux_measuring">mierzenie…</string>
@@ -188,9 +184,9 @@
     <string name="linux_notification_channel">Sesja Linuksa</string>
     <!-- Name of the notification channel for what agents and scripts in Linux post with `omalauncher notify`, shown in Android's notification settings. -->
     <string name="linux_notify_channel">Agenty i skrypty</string>
-    <!-- %1$s: the install's phase (download arch linux). -->
+    <!-- %1$s: the install's phase (download fedora). -->
     <string name="linux_notification_installing">Instalowanie Linuksa · %1$s</string>
-    <!-- %1$d: percent done, %2$s: the install's phase (download arch linux). -->
+    <!-- %1$d: percent done, %2$s: the install's phase (download fedora). -->
     <string name="linux_notification_installing_percent">Instalowanie Linuksa · %1$d%% · %2$s</string>
     <string name="linux_notification_failed">Konfiguracja Linuksa zatrzymana · otwórz ustawienia › linux, aby ponowić</string>
     <string name="linux_notification_removing">Usuwanie Linuksa</string>
@@ -205,7 +201,7 @@
     <!-- Settings › packages. -->
     <string name="packages_title">pakiety</string>
     <string name="packages_search">szukaj pakietów</string>
-    <string name="packages_intro">Pakiety Arch Linux ARM przez pacman i AUR przez yay. Instalowanie aktualizuje też system, więc może chwilę potrwać. Pakiety AUR są dodawane przez użytkowników i budowane na urządzeniu: najpierw sprawdź ich PKGBUILD na aur.archlinux.org.</string>
+    <string name="packages_intro">Pakiety Fedory przez dnf, z repozytoriów Fedory. Instalowanie aktualizuje też system, więc może chwilę potrwać.</string>
     <string name="packages_loading">wczytywanie…</string>
     <string name="packages_searching">wyszukiwanie…</string>
     <!-- %1$d: how many packages are installed. -->

@@ -94,13 +94,13 @@
     <string name="store_added_panel">✓ en la configuración de gestos</string>
     <string name="store_added_keybar">✓ en tu carpeta de widgets</string>
 
-    <string name="store_needs_linux_app">requiere Linux: ejecuta comandos en Arch, así que aparece en el cajón de apps cuando instales Linux en configuración</string>
-    <string name="store_needs_linux_widget">requiere Linux: ejecuta comandos en Arch, así que espera como marcador de posición hasta que instales Linux en configuración</string>
+    <string name="store_needs_linux_app">requiere Linux: ejecuta comandos en Fedora, así que aparece en el cajón de apps cuando instales Linux en configuración</string>
+    <string name="store_needs_linux_widget">requiere Linux: ejecuta comandos en Fedora, así que espera como marcador de posición hasta que instales Linux en configuración</string>
 
     <string name="store_installs_packages">instala paquetes: %1$s</string>
     <string name="store_packages_none">ninguno</string>
     <string name="store_runs_no_commands">no ejecuta comandos</string>
-    <string name="store_runs_commands">ejecuta estos comandos en Arch:</string>
+    <string name="store_runs_commands">ejecuta estos comandos en Fedora:</string>
 
     <string name="store_installing">instalando…</string>
     <string name="store_updating">actualizando…</string>
@@ -116,7 +116,7 @@
     <string name="store_shared_unnamed_app">una app</string>
     <string name="store_shared_unnamed_widget">un widget</string>
     <string name="store_shared_info">compartido contigo%1$s · %2$.1f KB</string>
-    <string name="store_shared_warning">Agrégalo solo si confías en quien te lo envió. Ejecuta los comandos de abajo en Arch como tú, con tus archivos y la red.</string>
+    <string name="store_shared_warning">Agrégalo solo si confías en quien te lo envió. Ejecuta los comandos de abajo en Fedora como tú, con tus archivos y la red.</string>
     <string name="store_shared_needs_newer">requiere un launcher más nuevo (owl %1$d); actualiza el launcher para agregarlo</string>
     <string name="store_shared_replace">reemplazar %1$s, compartido antes</string>
     <string name="store_add_to_drawer">agregar al cajón de apps</string>

@@ -95,13 +95,13 @@
     <string name="store_added_panel">✓ в настройках жестов</string>
     <string name="store_added_keybar">✓ в папке виджетов</string>
 
-    <string name="store_needs_linux_app">нужен Linux: приложение выполняет команды в Arch, поэтому появится в списке приложений, когда вы установите Linux в настройках</string>
-    <string name="store_needs_linux_widget">нужен Linux: виджет выполняет команды в Arch, поэтому до установки Linux в настройках на его месте будет заглушка</string>
+    <string name="store_needs_linux_app">нужен Linux: приложение выполняет команды в Fedora, поэтому появится в списке приложений, когда вы установите Linux в настройках</string>
+    <string name="store_needs_linux_widget">нужен Linux: виджет выполняет команды в Fedora, поэтому до установки Linux в настройках на его месте будет заглушка</string>
 
     <string name="store_installs_packages">устанавливает пакеты: %1$s</string>
     <string name="store_packages_none">нет</string>
     <string name="store_runs_no_commands">не выполняет команд</string>
-    <string name="store_runs_commands">выполняет в Arch эти команды:</string>
+    <string name="store_runs_commands">выполняет в Fedora эти команды:</string>
 
     <string name="store_installing">установка…</string>
     <string name="store_updating">обновление…</string>
@@ -117,7 +117,7 @@
     <string name="store_shared_unnamed_app">приложение</string>
     <string name="store_shared_unnamed_widget">виджет</string>
     <string name="store_shared_info">прислали вам%1$s · %2$.1f КБ</string>
-    <string name="store_shared_warning">Добавляйте, только если доверяете отправителю. Команды ниже будут выполняться в Arch от вашего имени, с доступом к вашим файлам и сети.</string>
+    <string name="store_shared_warning">Добавляйте, только если доверяете отправителю. Команды ниже будут выполняться в Fedora от вашего имени, с доступом к вашим файлам и сети.</string>
     <string name="store_shared_needs_newer">нужна более новая версия лаунчера (owl %1$d); обновите лаунчер, чтобы добавить</string>
     <string name="store_shared_replace">заменить прежнюю версию %1$s</string>
     <string name="store_add_to_drawer">добавить в список приложений</string>

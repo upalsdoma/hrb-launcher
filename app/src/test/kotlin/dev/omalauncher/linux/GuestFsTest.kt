@@ -13,7 +13,7 @@ import java.nio.file.Files
 class GuestFsTest {
     @get:Rule val dir = TemporaryFolder()
 
-    private val root by lazy { dir.newFolder("arch") }
+    private val root by lazy { dir.newFolder("fedora") }
 
     private val tmp by lazy { dir.newFolder("tmp") }
 

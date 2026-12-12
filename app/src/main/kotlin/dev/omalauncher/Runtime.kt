@@ -34,7 +34,7 @@ import dev.omalauncher.linux.OpenBridge
 import dev.omalauncher.linux.PhoneBridge
 import dev.omalauncher.linux.ComputerLink
 import dev.omalauncher.linux.DeviceSync
-import dev.omalauncher.linux.Pacman
+import dev.omalauncher.linux.Dnf
 import dev.omalauncher.linux.Proot
 import dev.omalauncher.linux.SessionBus
 import dev.omalauncher.linux.SystemUpdates
@@ -42,7 +42,7 @@ import dev.omalauncher.linux.LauncherFont
 import dev.omalauncher.linux.TerminalFont
 import dev.omalauncher.linux.bundledIcons
 import dev.omalauncher.linux.defaultApps
-import dev.omalauncher.linux.rootFlags
+import dev.omalauncher.linux.rootShims
 import dev.omalauncher.linux.matches
 import dev.omalauncher.linux.run
 import dev.omalauncher.linux.shellQuote
@@ -119,7 +119,7 @@ class Runtime(
     private val sessionBus = SessionBus(proot)
     private val openBridge = OpenBridge(context, proot, onOpenFiles = ::openFiles, onOpenVoice = ::openVoice, onEdit = ::edit)
     val agents = AgentStore(proot, text = { id, arg -> context.getString(id, arg) }, onChanged = ::syncGuest)
-    val pacman = Pacman(context, proot)
+    val dnf = Dnf(context, proot)
     val widgets = WidgetEngine(context, proot, this)
 
     val dictation = Dictation(context)
@@ -146,14 +146,14 @@ class Runtime(
     init {
         agents.release = { agent -> voiceSession.isInitialized() && voice.release(agent.bin) }
     }
-    val updates = SystemUpdates(proot, pacman, agents)
+    val updates = SystemUpdates(proot, dnf, agents)
 
     val launcherUpdates = LauncherUpdates(context)
 
     val announcements = dev.omalauncher.net.Announcements(context)
     val gitHubStars = dev.omalauncher.net.GitHubStars(context)
     val hallOfFame = dev.omalauncher.ui.settings.HallOfFamePosts(context)
-    val gpu = Gpu(context, proot, pacman)
+    val gpu = Gpu(context, proot, dnf)
 
     private val dns = LinuxDns(context, proot.rootfs)
 
@@ -165,20 +165,20 @@ class Runtime(
             LauncherData.GUEST_MANIFEST,
             listOf(
                 { defaultApps(proot.applications) },
-                { rootFlags(proot.home) },
+                { rootShims(proot.rootfs) },
                 { bundledIcons(context, proot.home) },
                 openBridge::managed,
                 { phoneBridge.managed() },
                 { computerLink.managed() },
                 { deviceSync.managed() },
                 proot::managed,
-                pacman::managed,
+                dnf::managed,
                 agents::managed,
                 themes::managed,
                 widgets::guestManaged,
             ),
         )
-    val bootstrap = Bootstrap(context, proot, agents, pacman, provisioner)
+    val bootstrap = Bootstrap(context, proot, agents, dnf, provisioner)
 
     private val scope =
         CoroutineScope(SupervisorJob() + Dispatchers.Main + CoroutineExceptionHandler { _, e -> Log.e(TAG, "background job failed", e) })
@@ -283,6 +283,7 @@ class Runtime(
         scope.launch {
             withContext(Dispatchers.IO) {
                 launcherFiles.sync()
+                bootstrap.discardArch()
                 agents.load()
             }
             if (bootstrap.wanted) scope.launch { linuxApps.refresh() } else linuxApps.listed = true

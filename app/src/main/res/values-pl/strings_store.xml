@@ -121,14 +121,14 @@
     <string name="store_added_panel">✓ w ustawieniach gestów</string>
     <string name="store_added_keybar">✓ w twoim folderze widżetów</string>
 
-    <string name="store_needs_linux_app">potrzebny Linux: uruchamia polecenia w Arch, więc pojawi się w szufladzie aplikacji, gdy Linux zostanie zainstalowany w ustawieniach</string>
-    <string name="store_needs_linux_widget">potrzebny Linux: uruchamia polecenia w Arch, więc czeka jako symbol zastępczy, aż Linux zostanie zainstalowany w ustawieniach</string>
+    <string name="store_needs_linux_app">potrzebny Linux: uruchamia polecenia w Fedora, więc pojawi się w szufladzie aplikacji, gdy Linux zostanie zainstalowany w ustawieniach</string>
+    <string name="store_needs_linux_widget">potrzebny Linux: uruchamia polecenia w Fedora, więc czeka jako symbol zastępczy, aż Linux zostanie zainstalowany w ustawieniach</string>
 
-    <!-- %1$s lists them by package manager, like "pacman: jq, curl; aur: yay". -->
+    <!-- %1$s lists them by package manager, like "dnf: jq, curl". -->
     <string name="store_installs_packages">instaluje pakiety: %1$s</string>
     <string name="store_packages_none">brak</string>
     <string name="store_runs_no_commands">nie uruchamia żadnych poleceń</string>
-    <string name="store_runs_commands">uruchamia w Arch te polecenia:</string>
+    <string name="store_runs_commands">uruchamia w Fedora te polecenia:</string>
 
     <!-- What's happening to an entry, while it is. -->
     <string name="store_installing">instalowanie…</string>
@@ -152,7 +152,7 @@
     <string name="store_shared_unnamed_widget">widżet</string>
     <!-- %1$s is its version and size when it says them, like " · v1.2 · 4x2", or nothing; %2$.1f its size in kilobytes. -->
     <string name="store_shared_info">udostępniono ci%1$s · %2$.1f KB</string>
-    <string name="store_shared_warning">Dodawaj tylko, jeśli ufasz nadawcy. Uruchamia poniższe polecenia w Arch jako ty, z dostępem do twoich plików i sieci.</string>
+    <string name="store_shared_warning">Dodawaj tylko, jeśli ufasz nadawcy. Uruchamia poniższe polecenia w Fedora jako ty, z dostępem do twoich plików i sieci.</string>
     <!-- %1$d is the version of the widget language it needs. -->
     <string name="store_shared_needs_newer">wymaga nowszego launchera (owl %1$d); zaktualizuj launcher, aby to dodać</string>
     <!-- %1$s is its name. -->

@@ -38,6 +38,6 @@
   </g>
   <text x="440" y="222" font-family="JetBrains Mono" font-weight="800" font-size="68" fill="#C0CAF5" letter-spacing="-1">omalauncher</text>
   <rect x="444" y="246" width="96" height="6" rx="3" fill="url(#wm)"/>
-  <text x="442" y="306" font-family="JetBrains Mono" font-size="27" fill="#A9B1D6">Arch Linux on your home screen.</text>
+  <text x="442" y="306" font-family="JetBrains Mono" font-size="27" fill="#A9B1D6">Fedora on your home screen.</text>
   <text x="442" y="346" font-family="JetBrains Mono" font-size="27" fill="#565F89">Tiled. Themed. Terminal-first.</text>
 </svg>

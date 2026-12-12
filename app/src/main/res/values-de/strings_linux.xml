@@ -1,17 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="linux_stage_download">arch linux herunterladen</string>
+    <string name="linux_stage_download">fedora herunterladen</string>
     <string name="linux_stage_extract">system entpacken</string>
-    <string name="linux_stage_configure">pacman konfigurieren</string>
+    <string name="linux_stage_configure">dnf konfigurieren</string>
     <string name="linux_stage_packages">omarchy-apps installieren</string>
     <string name="linux_stage_agents">coding-agenten installieren</string>
     <string name="linux_stage_agents_named">%1$s installieren</string>
 
-    <string name="linux_step_download">Arch Linux ARM wird heruntergeladen</string>
+    <string name="linux_step_download">Fedora wird heruntergeladen</string>
     <string name="linux_step_configure">System wird konfiguriert</string>
     <string name="linux_step_forks">Prüfen, ob Programme starten können</string>
-    <string name="linux_step_keyring">pacman-Schlüsselbund wird initialisiert</string>
-    <string name="linux_step_no_kernel">Kernel-Pakete werden entfernt</string>
     <string name="linux_step_packages">Pakete werden installiert</string>
     <string name="linux_step_keymap">Tastaturbelegung wird kompiliert</string>
     <string name="linux_step_cliamp">cliamp wird installiert</string>
@@ -41,7 +39,6 @@
 
     <string name="linux_job_installing">wird installiert</string>
     <string name="linux_job_removing">wird entfernt</string>
-    <string name="linux_job_building">wird gebaut</string>
     <string name="linux_job_updating">wird aktualisiert</string>
     <string name="linux_job_waiting">wartet</string>
     <string name="linux_job_checking">wird geprüft</string>
@@ -72,10 +69,10 @@
     <string name="linux_agent_commandcode">Coding-Agent von commandcode.ai</string>
 
     <string name="linux_welcome_title">omarchy auf deinem startbildschirm</string>
-    <string name="linux_welcome_body">Die Themes und Hintergründe von Omarchy, deine Android-Apps und Widgets für den Startbildschirm. Arch Linux bringt Terminal-Apps und Coding-Agenten dazu, jetzt oder später in den Einstellungen.</string>
+    <string name="linux_welcome_body">Die Themes und Hintergründe von Omarchy, deine Android-Apps und Widgets für den Startbildschirm. Fedora bringt Terminal-Apps und Coding-Agenten dazu, jetzt oder später in den Einstellungen.</string>
     <string name="linux_welcome_linux">linux</string>
-    <string name="linux_welcome_choice">auch Arch Linux einrichten</string>
-    <string name="linux_welcome_choice_detail">terminal-apps, agenten, pacman · ~1 GB download, 3 GB speicher</string>
+    <string name="linux_welcome_choice">auch Fedora einrichten</string>
+    <string name="linux_welcome_choice_detail">terminal-apps, agenten, dnf · ~1 GB download, 3 GB speicher</string>
     <string name="linux_welcome_start">starten</string>
     <string name="linux_welcome_start_linux">starten und linux einrichten</string>
     <string name="linux_welcome_start_hint">Lädt jetzt den Hintergrund des Themes und nebenbei die anderen Themes von Omarchy (etwa 70 MB).</string>
@@ -102,14 +99,14 @@
 
     <string name="linux_title">linux</string>
     <string name="linux_removing">linux wird entfernt…</string>
-    <string name="linux_offer_title">arch linux, optional</string>
-    <string name="linux_offer_body">Linux-Apps, Terminal-Widgets, Coding-Agenten, pacman und Dateien. Etwa 1 GB Download und 3 GB Platz; installiert sich im Hintergrund.</string>
+    <string name="linux_offer_title">fedora, optional</string>
+    <string name="linux_offer_body">Linux-Apps, Terminal-Widgets, Coding-Agenten, dnf und Dateien. Etwa 1 GB Download und 3 GB Platz; installiert sich im Hintergrund.</string>
     <string name="linux_install">linux installieren</string>
     <plurals name="linux_install_with_agents">
         <item quantity="one">linux und %d agent installieren</item>
         <item quantity="other">linux und %d agenten installieren</item>
     </plurals>
-    <string name="linux_arch">arch linux</string>
+    <string name="linux_arch">fedora</string>
     <string name="linux_installed_size">installiert · %1$s</string>
     <string name="linux_measuring">misst…</string>
     <string name="linux_remove">linux entfernen</string>
@@ -155,7 +152,7 @@
 
     <string name="packages_title">pakete</string>
     <string name="packages_search">pakete suchen</string>
-    <string name="packages_intro">Arch-Linux-ARM-Pakete über pacman und das AUR über yay. Beim Installieren wird auch das System aktualisiert, das kann also etwas dauern. AUR-Pakete kommen von Nutzern und werden auf dem Gerät gebaut: Schau dir vorher ihr PKGBUILD auf aur.archlinux.org an.</string>
+    <string name="packages_intro">Fedora-Pakete über dnf, aus Fedoras eigenen Repositories. Beim Installieren wird auch das System aktualisiert, das kann also etwas dauern.</string>
     <string name="packages_loading">lädt…</string>
     <string name="packages_searching">sucht…</string>
     <string name="packages_installed">installiert (%1$d)</string>

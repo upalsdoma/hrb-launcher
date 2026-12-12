@@ -93,13 +93,13 @@
     <string name="store_added_panel">✓ nelle impostazioni dei gesti</string>
     <string name="store_added_keybar">✓ nella cartella dei widget</string>
 
-    <string name="store_needs_linux_app">richiede Linux: esegue comandi in Arch, quindi compare nell’elenco app quando installi Linux nelle impostazioni</string>
-    <string name="store_needs_linux_widget">richiede Linux: esegue comandi in Arch, quindi resta un segnaposto finché non installi Linux nelle impostazioni</string>
+    <string name="store_needs_linux_app">richiede Linux: esegue comandi in Fedora, quindi compare nell’elenco app quando installi Linux nelle impostazioni</string>
+    <string name="store_needs_linux_widget">richiede Linux: esegue comandi in Fedora, quindi resta un segnaposto finché non installi Linux nelle impostazioni</string>
 
     <string name="store_installs_packages">installa pacchetti: %1$s</string>
     <string name="store_packages_none">nessuno</string>
     <string name="store_runs_no_commands">non esegue comandi</string>
-    <string name="store_runs_commands">esegue questi comandi in Arch:</string>
+    <string name="store_runs_commands">esegue questi comandi in Fedora:</string>
 
     <string name="store_installing">installazione…</string>
     <string name="store_updating">aggiornamento…</string>
@@ -115,7 +115,7 @@
     <string name="store_shared_unnamed_app">un’app</string>
     <string name="store_shared_unnamed_widget">un widget</string>
     <string name="store_shared_info">in condivisione%1$s · %2$.1f KB</string>
-    <string name="store_shared_warning">Aggiungi solo se ti fidi di chi te l’ha mandato. Esegue i comandi qui sotto in Arch come te, con i tuoi file e la rete.</string>
+    <string name="store_shared_warning">Aggiungi solo se ti fidi di chi te l’ha mandato. Esegue i comandi qui sotto in Fedora come te, con i tuoi file e la rete.</string>
     <string name="store_shared_needs_newer">richiede un launcher più recente (owl %1$d); aggiorna il launcher prima di aggiungere</string>
     <string name="store_shared_replace">sostituisci la versione di %1$s condivisa prima</string>
     <string name="store_add_to_drawer">aggiungi all’elenco app</string>
