@@ -43,7 +43,7 @@
     <string name="permissions_title">permissions</string>
     <string name="permissions_all_files">all files</string>
     <!-- %1$s: where Linux sees the phone's storage, /sdcard. -->
-    <string name="permissions_all_files_uses">the phone's whole storage as %1$s · linux, Files and agents read and write any folder in it; without it, only the files linux put there</string>
+    <string name="permissions_all_files_uses">the phone\'s whole storage as %1$s · linux, Files and agents read and write any folder in it; without it, only the files linux put there</string>
     <!-- The phone folders Linux reaches (PhoneFoldersRow, on top of this screen); Files is the app's name. -->
     <string name="permissions_folders_title">phone folders</string>
     <string name="permissions_folders_about">folders of your photos, downloads and documents for linux: in Files, and for agents and scripts through omalauncher</string>
