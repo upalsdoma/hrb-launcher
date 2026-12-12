@@ -102,10 +102,45 @@ class GuestFastfetchTest {
         org.json.JSONObject(out)
     }
 
-    @Test fun countsTheDaysSincePacmansFirstLogLine() {
+    private val omarchy46Cpu =
+        """
+        {
+          "modules": [
+            {
+              "type": "host",
+              "key": "│ ├󰌢"
+            },
+            {
+              "type": "command",
+              "key": "│ ├",
+              "keyColor": "green",
+              "text": "omarchy-branding-about-cpu name"
+            },
+            {
+              "type": "command",
+              "key": " ",
+              "format": "{#1;32}│ │   {#}{result}",
+              "text": "omarchy-branding-about-cpu details"
+            },
+            {
+              "type": "gpu",
+              "key": "│ ├󰢮"
+            }
+          ]
+        }
+        """.trimIndent()
+
+    @Test fun showsTheCpuWithFastfetchsOwnModule() {
+        val out = guestFastfetch(omarchy46Cpu)
+        assertFalse(out, "omarchy-" in out)
+        assertTrue(out, "{\n      \"type\": \"cpu\",\n      \"key\": \"│ ├\",\n      \"keyColor\": \"green\"\n    },\n    {\n      \"type\": \"gpu\"," in out)
+        org.json.JSONObject(out)
+    }
+
+    @Test fun countsTheDaysSinceTheOldestPackageWasInstalled() {
         val out = guestFastfetch(software)
         assertFalse(out, "%W" in out)
-        assertTrue(out, "- $(date -d \\\"$(head -n1 /var/log/pacman.log | cut -c2-25)\\\" +%s)) / 86400 ))" in out)
+        assertTrue(out, "- $(rpm -qa --qf '%{INSTALLTIME}\\\\n' | sort -n | head -n1)) / 86400 ))" in out)
     }
 
     @Test fun leavesTheOlderConfigAsItWas() {

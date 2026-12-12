@@ -1,7 +1,7 @@
 # Omalauncher
 
 An Android home screen with the look of [Omarchy](https://omarchy.org), and an
-optional Arch Linux ARM system next to your phone apps. Omalauncher runs the
+optional Fedora system next to your phone apps. Omalauncher runs the
 system under proot, without root, and is its Wayland compositor: every Linux
 window opens as its own Android task, with its own card in Recents.
 
@@ -22,7 +22,7 @@ window opens as its own Android task, with its own card in Recents.
   `~/.config/omarchy/themes`
 - **Widgets** written in OWL, a small declarative language you can edit on the
   phone, plus a [widget store](https://github.com/SimonSchubert/omarchy-widgets)
-- **Linux, optional**: pacman and the AUR, Linux apps in their own windows,
+- **Linux, optional**: Fedora and dnf, Linux apps in their own windows,
   terminal widgets, a file manager, and opt-in GPU acceleration on Mali and Adreno 6xx+ GPUs
 - **Coding agents**: the bar at the bottom sends a prompt to Claude Code, Codex,
   Copilot, opencode and others, which open in a terminal
@@ -76,14 +76,15 @@ task is done. `phone`, its name before 0.20, still works.
 
 ### Phone files
 
-The launcher asks for no storage permission. Linux has `/sdcard`, but Android
-shows it only the files Linux saved there itself: what it puts in
-`/sdcard/Download` or `/sdcard/Documents` (pictures in `/sdcard/Pictures`), your
-other apps see too (Android 11 and newer). For your own photos, downloads and
-documents, add folders at the top of settings, permissions, in Android's folder
-picker. Files shows them under "phone folders", where you can open, copy, move,
-rename and delete files and copy them to and from Linux; agents reach them
-through the `omalauncher` commands above. Android keeps the access until you
+Linux has `/sdcard`, the phone's storage. Turn on **all files** at the top of
+settings, permissions and it is the whole of it, as Termux sees it: Linux,
+Files and agents read and write any folder, and what they save in
+`/sdcard/Download` or `/sdcard/Documents` (pictures in `/sdcard/Pictures`) your
+other apps see too. Without it, Android shows Linux only the files it saved
+there itself, and for your own photos, downloads and documents you add folders
+at the top of settings, permissions, in Android's folder picker. Files shows them under "phone folders", where you can open, copy,
+move, rename and delete files and copy them to and from Linux; agents reach
+them through the `omalauncher` commands above. Android keeps the access until you
 remove the folder there.
 
 Files also get into Linux from Android's share sheet: while Linux is installed,
@@ -123,8 +124,8 @@ itself, so Omarchy's Super+Space and Super+Enter can't be used.
 ./scripts/fetch-proot.sh          # Termux's proot, built with patches/proot -> app/src/main/jniLibs (needs bsdtar, python3)
 JAVA_HOME=<JDK 17> ./scripts/fetch-sherpa.sh  # sherpa-onnx, voice's speech recognition -> app/libs (needs unzip)
 ./gradlew :app:installFossDebug
-# optional: skip the 830 MB download on the device
-adb push ArchLinuxARM-aarch64-latest.tar.gz /sdcard/Android/data/dev.omalauncher/files/
+# optional: skip the 156 MB download on the device
+adb push Fedora-WSL-Base-45-1.4.aarch64.wsl /sdcard/Android/data/dev.omalauncher/files/
 ```
 
 Tests: `./gradlew :owl:test :app:testFossDebugUnitTest`. `./gradlew :owl:owlJar`
@@ -161,4 +162,4 @@ built from source the way Termux builds them) and libghostty-vt (MIT) with what 
 the app under settings › licenses.
 
 Omalauncher is an independent project and is not affiliated with or endorsed
-by Omarchy, Arch Linux, or the makers of the coding agents it installs.
+by Omarchy, Fedora, or the makers of the coding agents it installs.

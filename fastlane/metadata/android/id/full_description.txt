@@ -1,4 +1,4 @@
-Omalauncher adalah layar utama yang ramah keyboard, membawa tampilan Omarchy ke Android, dan bisa menjalankan sistem Arch Linux ARM lengkap di samping aplikasi HP-mu.
+Omalauncher adalah layar utama yang ramah keyboard, membawa tampilan Omarchy ke Android, dan bisa menjalankan sistem Fedora lengkap di samping aplikasi HP-mu.
 
 TEMA
 Pilih dari 22 tema Omarchy: Tokyo Night, Catppuccin, Gruvbox, Nord, Rose Pine, Kanagawa, Everforest, dan lainnya. Setiap tema mewarnai seluruh launcher dan punya wallpaper sendiri, yang juga bisa kamu pakai sebagai wallpaper animasi.
@@ -10,11 +10,11 @@ LAYAR UTAMA, WIDGET DAN FACE
 • Toko berisi widget, face, aplikasi kecil, dan game, ditulis dalam bahasa kecil yang terbuka dan bisa kamu edit sendiri
 • Laci aplikasi dengan pencarian untuk semua aplikasi Android-mu
 
-ARCH LINUX (OPSIONAL)
-Launcher-nya tetap jalan tanpa Linux. Kalau mau, Omalauncher mengunduh Arch Linux ARM dan menjalankannya dengan proot, tanpa root.
+FEDORA (OPSIONAL)
+Launcher-nya tetap jalan tanpa Linux. Kalau mau, Omalauncher mengunduh Fedora dan menjalankannya dengan proot, tanpa root.
 • Aplikasi Linux terbuka di jendelanya sendiri, masing-masing dengan kartu sendiri di Terbaru
 • Omalauncher adalah compositor Wayland, jadi aplikasi grafis seperti foot bisa jalan
-• Cari dan instal paket dari Arch Linux ARM dan AUR
+• Cari dan instal paket dari Fedora
 • Widget terminal yang menjalankan perintah di layar utama
 • Files, pengelola file untuk folder home Linux dan folder ponsel yang kamu pilih: salin, pindahkan, ganti nama, hapus, buka, dan bagikan file
 • Temamu juga dipakai di aplikasi Linux
@@ -34,4 +34,4 @@ English, Bahasa Indonesia, Español, Português, Deutsch, 简体中文, Русс
 PRIVASI
 Tanpa akun, tanpa iklan, tanpa pelacakan. Omalauncher hanya terhubung ke internet untuk mengunduh tema, widget, cuaca, dan, kalau kamu mau, Linux beserta paketnya.
 
-Omalauncher adalah proyek independen dan tidak berafiliasi dengan Omarchy atau Arch Linux.
+Omalauncher adalah proyek independen dan tidak berafiliasi dengan Omarchy atau Fedora.

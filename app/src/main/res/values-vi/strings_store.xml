@@ -115,14 +115,14 @@
     <string name="store_added_panel">✓ trong cài đặt cử chỉ</string>
     <string name="store_added_keybar">✓ trong thư mục tiện ích</string>
 
-    <string name="store_needs_linux_app">cần Linux: nó chạy lệnh trong Arch, nên sẽ hiện trong danh sách ứng dụng khi bạn cài Linux trong cài đặt</string>
-    <string name="store_needs_linux_widget">cần Linux: nó chạy lệnh trong Arch, nên sẽ chờ dưới dạng ô giữ chỗ cho đến khi bạn cài Linux trong cài đặt</string>
+    <string name="store_needs_linux_app">cần Linux: nó chạy lệnh trong Fedora, nên sẽ hiện trong danh sách ứng dụng khi bạn cài Linux trong cài đặt</string>
+    <string name="store_needs_linux_widget">cần Linux: nó chạy lệnh trong Fedora, nên sẽ chờ dưới dạng ô giữ chỗ cho đến khi bạn cài Linux trong cài đặt</string>
 
-    <!-- %1$s lists them by package manager, like "pacman: jq, curl; aur: yay". -->
+    <!-- %1$s lists them by package manager, like "dnf: jq, curl". -->
     <string name="store_installs_packages">cài gói: %1$s</string>
     <string name="store_packages_none">không có</string>
     <string name="store_runs_no_commands">không chạy lệnh nào</string>
-    <string name="store_runs_commands">chạy các lệnh này trong Arch:</string>
+    <string name="store_runs_commands">chạy các lệnh này trong Fedora:</string>
 
     <!-- What's happening to an entry, while it is. -->
     <string name="store_installing">đang cài đặt…</string>
@@ -146,7 +146,7 @@
     <string name="store_shared_unnamed_widget">một tiện ích</string>
     <!-- %1$s is its version and size when it says them, like " · v1.2 · 4x2", or nothing; %2$.1f its size in kilobytes. -->
     <string name="store_shared_info">được chia sẻ với bạn%1$s · %2$.1f KB</string>
-    <string name="store_shared_warning">Chỉ thêm nếu bạn tin người đã gửi. Nó chạy các lệnh bên dưới trong Arch dưới quyền của bạn, với tệp của bạn và mạng.</string>
+    <string name="store_shared_warning">Chỉ thêm nếu bạn tin người đã gửi. Nó chạy các lệnh bên dưới trong Fedora dưới quyền của bạn, với tệp của bạn và mạng.</string>
     <!-- %1$d is the version of the widget language it needs. -->
     <string name="store_shared_needs_newer">cần launcher mới hơn (owl %1$d); cập nhật launcher để thêm</string>
     <!-- %1$s is its name. -->

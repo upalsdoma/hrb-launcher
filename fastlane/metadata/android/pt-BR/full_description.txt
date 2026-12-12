@@ -1,4 +1,4 @@
-Omalauncher é uma tela inicial feita para o teclado que traz o visual do Omarchy para o Android e pode rodar um sistema Arch Linux ARM completo junto com os seus apps.
+Omalauncher é uma tela inicial feita para o teclado que traz o visual do Omarchy para o Android e pode rodar um sistema Fedora completo junto com os seus apps.
 
 TEMAS
 Escolha entre 22 temas do Omarchy: Tokyo Night, Catppuccin, Gruvbox, Nord, Rose Pine, Kanagawa, Everforest e outros. Cada tema colore o launcher inteiro e vem com papéis de parede próprios, que também podem virar papel de parede animado.
@@ -10,11 +10,11 @@ TELA INICIAL, WIDGETS E FACES
 • Uma loja com widgets, faces, pequenos apps e jogos, escritos em uma linguagem pequena e aberta que dá para editar
 • Uma gaveta de apps com busca para todos os apps do Android
 
-ARCH LINUX (OPCIONAL)
-O launcher funciona sem ele. Se quiser, o Omalauncher baixa o Arch Linux ARM e roda com proot, sem root.
+FEDORA (OPCIONAL)
+O launcher funciona sem ele. Se quiser, o Omalauncher baixa o Fedora e roda com proot, sem root.
 • Apps do Linux abrem em janelas próprias, cada uma com seu card em Recentes
 • O Omalauncher é o compositor Wayland, então apps gráficos como o foot funcionam
-• Busque e instale pacotes do Arch Linux ARM e do AUR
+• Busque e instale pacotes do Fedora
 • Widgets de terminal que rodam comandos na tela inicial
 • Files, um gerenciador de arquivos para a pasta pessoal do Linux e as pastas do celular que você escolher: copie, mova, renomeie, apague, abra e compartilhe arquivos
 • O tema também vale para os apps do Linux
@@ -34,4 +34,4 @@ English, Bahasa Indonesia, Español, Português, Deutsch, 简体中文, Русс
 PRIVACIDADE
 Sem conta, sem anúncios, sem rastreamento. O Omalauncher só se conecta à internet para baixar temas, widgets, o clima e, se você quiser, o Linux e seus pacotes.
 
-O Omalauncher é um projeto independente e não tem ligação com o Omarchy nem com o Arch Linux.
+O Omalauncher é um projeto independente e não tem ligação com o Omarchy nem com o Fedora.

@@ -226,8 +226,8 @@ private val VERSION_LINES = Regex("""\{\s*"type": "command",[^{}]*"text": "[^\n]
 /** /var/log's birth time, which proot reports as 0: OS Age said 20785 days. */
 private const val INSTALLED_BIRTH = "\$(stat -c %W /var/log)"
 
-/** The time of pacman's first log line instead, which setup writes: `[2026-11-28T13:00:47+0100] [PACMAN] ...`. */
-private const val INSTALLED_PACMAN = "\$(date -d \\\"\$(head -n1 /var/log/pacman.log | cut -c2-25)\\\" +%s)"
+/** The oldest package's install time instead, which the image's build set: rpm keeps one per package. */
+private const val INSTALLED_RPM = "\$(rpm -qa --qf '%{INSTALLTIME}\\\\n' | sort -n | head -n1)"
 
 /**
  * Omarchy's fastfetch config for the guest. In portrait the side-by-side logo
@@ -242,4 +242,4 @@ internal fun guestFastfetch(config: String): String =
         .replace(OS_COMMAND, "\"type\": \"os\",$1")
         .replace(VERSION_LINES, "")
         .replace("\$(omarchy-theme-current)", "\$(cat ~/.local/state/omarchy/current/theme.name)")
-        .replace(INSTALLED_BIRTH, INSTALLED_PACMAN)
+        .replace(INSTALLED_BIRTH, INSTALLED_RPM)

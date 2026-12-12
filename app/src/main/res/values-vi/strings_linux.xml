@@ -3,19 +3,17 @@
      screen (packages_), the licenses screen (licenses_), and the share activity (ShareInActivity). -->
 <resources>
     <!-- The phases of a fresh install, as the setup screen lists them. -->
-    <string name="linux_stage_download">tải xuống arch linux</string>
+    <string name="linux_stage_download">tải xuống fedora</string>
     <string name="linux_stage_extract">giải nén hệ thống</string>
-    <string name="linux_stage_configure">cấu hình pacman</string>
+    <string name="linux_stage_configure">cấu hình dnf</string>
     <string name="linux_stage_packages">cài ứng dụng của omarchy</string>
     <string name="linux_stage_agents">cài tác nhân lập trình</string>
     <string name="linux_stage_agents_named">cài %1$s</string>
 
     <!-- What setup is doing right now; settings shows these lowercased during a system update. -->
-    <string name="linux_step_download">Đang tải xuống Arch Linux ARM</string>
+    <string name="linux_step_download">Đang tải xuống Fedora</string>
     <string name="linux_step_configure">Đang cấu hình hệ thống</string>
     <string name="linux_step_forks">Đang kiểm tra chương trình có khởi chạy được không</string>
-    <string name="linux_step_keyring">Đang khởi tạo keyring của pacman</string>
-    <string name="linux_step_no_kernel">Đang xóa gói kernel</string>
     <string name="linux_step_packages">Đang cài đặt gói</string>
     <string name="linux_step_keymap">Đang biên dịch keymap</string>
     <string name="linux_step_cliamp">Đang cài đặt cliamp</string>
@@ -47,7 +45,6 @@
     <!-- What a job in the guest is doing, shown as "installing…" on its row. -->
     <string name="linux_job_installing">đang cài đặt</string>
     <string name="linux_job_removing">đang xóa</string>
-    <string name="linux_job_building">đang biên dịch</string>
     <string name="linux_job_updating">đang cập nhật</string>
     <string name="linux_job_waiting">đang chờ</string>
     <string name="linux_job_checking">đang kiểm tra</string>
@@ -80,10 +77,10 @@
 
     <!-- The first-run screen. -->
     <string name="linux_welcome_title">omarchy trên màn hình chính</string>
-    <string name="linux_welcome_body">Chủ đề và hình nền của Omarchy, ứng dụng Android của bạn và tiện ích trên màn hình chính. Arch Linux bổ sung ứng dụng terminal và tác nhân lập trình, ngay bây giờ hoặc sau này trong cài đặt.</string>
+    <string name="linux_welcome_body">Chủ đề và hình nền của Omarchy, ứng dụng Android của bạn và tiện ích trên màn hình chính. Fedora bổ sung ứng dụng terminal và tác nhân lập trình, ngay bây giờ hoặc sau này trong cài đặt.</string>
     <string name="linux_welcome_linux">linux</string>
-    <string name="linux_welcome_choice">cài đặt cả Arch Linux</string>
-    <string name="linux_welcome_choice_detail">ứng dụng terminal, tác nhân, pacman · tải ~1 GB, chiếm 3 GB</string>
+    <string name="linux_welcome_choice">cài đặt cả Fedora</string>
+    <string name="linux_welcome_choice_detail">ứng dụng terminal, tác nhân, dnf · tải ~1 GB, chiếm 3 GB</string>
     <string name="linux_welcome_start">bắt đầu</string>
     <string name="linux_welcome_start_linux">bắt đầu và cài đặt linux</string>
     <string name="linux_welcome_start_hint">Tải xuống hình nền của chủ đề ngay bây giờ và các chủ đề khác của Omarchy (khoảng 70 MB) trong nền.</string>
@@ -112,13 +109,13 @@
     <!-- Settings › linux. -->
     <string name="linux_title">linux</string>
     <string name="linux_removing">đang xóa linux…</string>
-    <string name="linux_offer_title">arch linux, không bắt buộc</string>
-    <string name="linux_offer_body">Ứng dụng Linux, tiện ích terminal, tác nhân lập trình, pacman và Tệp. Tải xuống khoảng 1 GB và chiếm 3 GB dung lượng; cài đặt trong nền.</string>
+    <string name="linux_offer_title">fedora, không bắt buộc</string>
+    <string name="linux_offer_body">Ứng dụng Linux, tiện ích terminal, tác nhân lập trình, dnf và Tệp. Tải xuống khoảng 1 GB và chiếm 3 GB dung lượng; cài đặt trong nền.</string>
     <string name="linux_install">cài đặt linux</string>
     <plurals name="linux_install_with_agents">
         <item quantity="other">cài đặt linux và %d tác nhân</item>
     </plurals>
-    <string name="linux_arch">arch linux</string>
+    <string name="linux_arch">fedora</string>
     <string name="linux_installed_size">đã cài đặt · %1$s</string>
     <string name="linux_measuring">đang đo…</string>
     <string name="linux_remove">xóa linux</string>
@@ -166,7 +163,7 @@
     <!-- Settings › packages. -->
     <string name="packages_title">gói</string>
     <string name="packages_search">tìm gói</string>
-    <string name="packages_intro">Gói Arch Linux ARM qua pacman, và AUR qua yay. Khi cài đặt, hệ thống cũng được cập nhật nên có thể mất một lúc. Gói AUR do người dùng gửi lên và được biên dịch trên thiết bị: hãy kiểm tra PKGBUILD của gói trên aur.archlinux.org trước.</string>
+    <string name="packages_intro">Gói của Fedora qua dnf, từ kho của Fedora. Cài đặt cũng cập nhật hệ thống, nên có thể mất một lúc.</string>
     <string name="packages_loading">đang tải…</string>
     <string name="packages_searching">đang tìm…</string>
     <string name="packages_installed">đã cài đặt (%1$d)</string>

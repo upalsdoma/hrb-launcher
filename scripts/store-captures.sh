@@ -29,7 +29,7 @@ RAW="$HERE/../store/screenshots/raw"
 L10N="$HERE/../store/screenshots/l10n"
 RES="$HERE/../app/src/main/res"
 LANGS=(${LANGS:-en id es pt de zh ru ja uk tr it})
-SHIMS=files/arch/root/.local/share/mise/shims
+SHIMS=files/fedora/root/.local/share/mise/shims
 PKG=dev.omalauncher
 DATA=/data/data/$PKG
 BACKUP=cache/store-backup.tar
@@ -61,6 +61,12 @@ adb wait-for-device
 
 # Files from the Mac come in through /data/local/tmp.
 app() { adb shell "run-as $PKG sh -c 'cd $DATA && $*'"; }
+
+standins=()
+for r in "${RECENT[@]}"; do
+  case $r in l:agent-hermes) f=files/fedora/root/.hermes/hermes-agent/.hermes-bootstrap-complete ;; l:agent-*) f=$SHIMS/${r#l:agent-} ;; *) continue ;; esac
+  if ! app "test -L $f || test -e $f"; then standins+=("$f"); fi
+done
 
 adb shell am force-stop $PKG
 app "tar cf $BACKUP files/widgets files/voice shared_prefs"

@@ -6,6 +6,15 @@ Dates are when the build was uploaded to Play.
 
 ## Unreleased
 
+- Linux is Fedora now: setup downloads Fedora 45's WSL base image (checked against its sha256) and its
+  packages come from Fedora's own repositories with dnf. The packages setup, updates, the GPU drivers and the
+  agent's guide follow: `dnf` in place of `pacman`, and no AUR. Widgets that declare
+  `requires { pacman: [...] }` keep working; new ones say `requires { dnf: [...] }`.
+  An Arch install from before this version can't become Fedora's, so it starts over (files in
+  `/sdcard` are untouched).
+- Storage: with all files access (settings › permissions) Linux's `/sdcard` is the phone's whole storage, as
+  Termux sees it, and Files and agents reach every folder; without it, as before.
+
 ## 1.15.0 (versionCode 51) – 2026-12-01
 
 - Widgets can read the phone's text messages by conversation and send a text on a tap (android.sms,

@@ -42,7 +42,7 @@
 set -euo pipefail
 # sleep without starting a program, where bash has it: on a phone every program
 # started is traced by proot, and the loops below sleep all day.
-enable -f /usr/lib/bash/sleep sleep 2>/dev/null || true
+enable -f /usr/lib/bash/sleep sleep 2>/dev/null || enable -f /usr/lib64/bash/sleep sleep 2>/dev/null || true
 
 me=${OMALAUNCHER_SYNC_ME:-omalauncher-sync}
 SHARE_LINK=https://simonschubert.github.io/omarchy-widgets/w#

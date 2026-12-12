@@ -117,14 +117,14 @@
     <string name="store_added_panel">✓ in gesture settings</string>
     <string name="store_added_keybar">✓ in your widgets folder</string>
 
-    <string name="store_needs_linux_app">needs Linux: it runs commands in Arch, so it shows in the app drawer once you install Linux in settings</string>
-    <string name="store_needs_linux_widget">needs Linux: it runs commands in Arch, so it waits as a placeholder until you install Linux in settings</string>
+    <string name="store_needs_linux_app">needs Linux: it runs commands in Fedora, so it shows in the app drawer once you install Linux in settings</string>
+    <string name="store_needs_linux_widget">needs Linux: it runs commands in Fedora, so it waits as a placeholder until you install Linux in settings</string>
 
-    <!-- %1$s lists them by package manager, like "pacman: jq, curl; aur: yay". -->
+    <!-- %1$s lists them by package manager, like "dnf: jq, curl". -->
     <string name="store_installs_packages">installs packages: %1$s</string>
     <string name="store_packages_none">none</string>
     <string name="store_runs_no_commands">runs no commands</string>
-    <string name="store_runs_commands">runs these commands in Arch:</string>
+    <string name="store_runs_commands">runs these commands in Fedora:</string>
 
     <!-- What's happening to an entry, while it is. -->
     <string name="store_installing">installing…</string>
@@ -148,7 +148,7 @@
     <string name="store_shared_unnamed_widget">a widget</string>
     <!-- %1$s is its version and size when it says them, like " · v1.2 · 4x2", or nothing; %2$.1f its size in kilobytes. -->
     <string name="store_shared_info">shared with you%1$s · %2$.1f KB</string>
-    <string name="store_shared_warning">Only add it if you trust whoever sent it. It runs the commands below in Arch as you, with your files and the network.</string>
+    <string name="store_shared_warning">Only add it if you trust whoever sent it. It runs the commands below in Fedora as you, with your files and the network.</string>
     <!-- %1$d is the version of the widget language it needs. -->
     <string name="store_shared_needs_newer">needs a newer launcher (owl %1$d); update the launcher to add it</string>
     <!-- %1$s is its name. -->

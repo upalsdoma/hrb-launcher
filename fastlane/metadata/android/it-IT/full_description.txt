@@ -1,4 +1,4 @@
-Omalauncher è una schermata home comoda da usare con la tastiera che porta su Android lo stile di Omarchy e può far girare un sistema Arch Linux ARM completo accanto alle app del telefono.
+Omalauncher è una schermata home comoda da usare con la tastiera che porta su Android lo stile di Omarchy e può far girare un sistema Fedora completo accanto alle app del telefono.
 
 TEMI
 Scegli tra 22 temi Omarchy: Tokyo Night, Catppuccin, Gruvbox, Nord, Rose Pine, Kanagawa, Everforest e altri. Ogni tema colora tutto il launcher e ha i suoi sfondi, che puoi usare anche come sfondo animato.
@@ -10,11 +10,11 @@ SCHERMATA HOME, WIDGET E WIDGET A SCHERMO INTERO
 • Uno store con widget, widget a schermo intero, piccole app e giochi, scritti in un piccolo linguaggio aperto che puoi modificare tu stesso
 • Un elenco app con ricerca per tutte le tue app Android
 
-ARCH LINUX (FACOLTATIVO)
-Il launcher funziona anche senza. Se lo vuoi, Omalauncher scarica Arch Linux ARM e lo esegue con proot, senza root.
+FEDORA (FACOLTATIVO)
+Il launcher funziona anche senza. Se lo vuoi, Omalauncher scarica Fedora e lo esegue con proot, senza root.
 • Le app Linux si aprono in finestre proprie, ognuna con la sua scheda tra le app recenti
 • Omalauncher è il compositor Wayland, quindi funzionano anche app grafiche come foot
-• Cerca e installa pacchetti da Arch Linux ARM e dall’AUR
+• Cerca e installa pacchetti da Fedora
 • Widget terminale che eseguono comandi sulla tua schermata home
 • File, un file manager per la cartella home di Linux e le cartelle del telefono che scegli: copia, sposta, rinomina, elimina, apri e condividi file
 • Il tuo tema si applica anche alle app Linux
@@ -34,4 +34,4 @@ English, Bahasa Indonesia, Español, Português, Deutsch, 简体中文, Русс
 PRIVACY
 Nessun account, nessuna pubblicità, nessun tracciamento. Omalauncher si connette a internet solo per scaricare temi, widget, il meteo e, se vuoi, Linux e i suoi pacchetti.
 
-Omalauncher è un progetto indipendente e non è affiliato a Omarchy o ad Arch Linux.
+Omalauncher è un progetto indipendente e non è affiliato a Omarchy o ad Fedora.

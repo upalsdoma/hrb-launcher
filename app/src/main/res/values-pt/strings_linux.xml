@@ -1,17 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="linux_stage_download">baixar o arch linux</string>
+    <string name="linux_stage_download">baixar o fedora</string>
     <string name="linux_stage_extract">descompactar o sistema</string>
-    <string name="linux_stage_configure">configurar o pacman</string>
+    <string name="linux_stage_configure">configurar o dnf</string>
     <string name="linux_stage_packages">instalar os apps do omarchy</string>
     <string name="linux_stage_agents">instalar agentes de programação</string>
     <string name="linux_stage_agents_named">instalar %1$s</string>
 
-    <string name="linux_step_download">Baixando o Arch Linux ARM</string>
+    <string name="linux_step_download">Baixando o Fedora</string>
     <string name="linux_step_configure">Configurando o sistema</string>
     <string name="linux_step_forks">Verificando se os programas conseguem iniciar</string>
-    <string name="linux_step_keyring">Inicializando o chaveiro do pacman</string>
-    <string name="linux_step_no_kernel">Removendo os pacotes do kernel</string>
     <string name="linux_step_packages">Instalando pacotes</string>
     <string name="linux_step_keymap">Compilando o mapa de teclado</string>
     <string name="linux_step_cliamp">Instalando o cliamp</string>
@@ -42,7 +40,6 @@
 
     <string name="linux_job_installing">instalando</string>
     <string name="linux_job_removing">removendo</string>
-    <string name="linux_job_building">compilando</string>
     <string name="linux_job_updating">atualizando</string>
     <string name="linux_job_waiting">aguardando</string>
     <string name="linux_job_checking">verificando</string>
@@ -73,10 +70,10 @@
     <string name="linux_agent_commandcode">Agente de programação do commandcode.ai</string>
 
     <string name="linux_welcome_title">omarchy na sua tela inicial</string>
-    <string name="linux_welcome_body">Os temas e papéis de parede do Omarchy, seus apps Android e widgets na tela inicial. O Arch Linux traz apps de terminal e agentes de programação, agora ou depois nas configurações.</string>
+    <string name="linux_welcome_body">Os temas e papéis de parede do Omarchy, seus apps Android e widgets na tela inicial. O Fedora traz apps de terminal e agentes de programação, agora ou depois nas configurações.</string>
     <string name="linux_welcome_linux">linux</string>
-    <string name="linux_welcome_choice">configurar também o Arch Linux</string>
-    <string name="linux_welcome_choice_detail">apps de terminal, agentes, pacman · download de ~1 GB, 3 GB de espaço</string>
+    <string name="linux_welcome_choice">configurar também o Fedora</string>
+    <string name="linux_welcome_choice_detail">apps de terminal, agentes, dnf · download de ~1 GB, 3 GB de espaço</string>
     <string name="linux_welcome_start">começar</string>
     <string name="linux_welcome_start_linux">começar e configurar o linux</string>
     <string name="linux_welcome_start_hint">Baixa agora o papel de parede do tema e os outros temas do Omarchy (cerca de 70 MB) em segundo plano.</string>
@@ -103,15 +100,15 @@
 
     <string name="linux_title">linux</string>
     <string name="linux_removing">removendo o linux…</string>
-    <string name="linux_offer_title">arch linux, opcional</string>
-    <string name="linux_offer_body">Apps Linux, widgets de terminal, agentes de programação, pacman e Arquivos. Cerca de 1 GB de download e 3 GB de espaço; instala em segundo plano.</string>
+    <string name="linux_offer_title">fedora, opcional</string>
+    <string name="linux_offer_body">Apps Linux, widgets de terminal, agentes de programação, dnf e Arquivos. Cerca de 1 GB de download e 3 GB de espaço; instala em segundo plano.</string>
     <string name="linux_install">instalar linux</string>
     <plurals name="linux_install_with_agents">
         <item quantity="one">instalar linux e %d agente</item>
         <item quantity="many">instalar linux e %d agentes</item>
         <item quantity="other">instalar linux e %d agentes</item>
     </plurals>
-    <string name="linux_arch">arch linux</string>
+    <string name="linux_arch">fedora</string>
     <string name="linux_installed_size">instalado · %1$s</string>
     <string name="linux_measuring">medindo…</string>
     <string name="linux_remove">remover linux</string>
@@ -157,7 +154,7 @@
 
     <string name="packages_title">pacotes</string>
     <string name="packages_search">pesquisar pacotes</string>
-    <string name="packages_intro">Pacotes do Arch Linux ARM pelo pacman, e o AUR pelo yay. Instalar também atualiza o sistema, então pode demorar. Os pacotes do AUR são enviados por usuários e compilados no aparelho: confira o PKGBUILD deles em aur.archlinux.org antes.</string>
+    <string name="packages_intro">Pacotes do Fedora pelo dnf, dos repositórios do Fedora. Instalar também atualiza o sistema, então pode demorar.</string>
     <string name="packages_loading">carregando…</string>
     <string name="packages_searching">pesquisando…</string>
     <string name="packages_installed">instalados (%1$d)</string>

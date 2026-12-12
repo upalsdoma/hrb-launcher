@@ -91,13 +91,13 @@
     <string name="store_added_panel">✓ hareket ayarlarında</string>
     <string name="store_added_keybar">✓ widget klasöründe</string>
 
-    <string name="store_needs_linux_app">Linux gerekiyor: Arch’ta komut çalıştırır, bu yüzden Linux’u ayarlardan yükleyince uygulama çekmecesinde görünür</string>
-    <string name="store_needs_linux_widget">Linux gerekiyor: Arch’ta komut çalıştırır, bu yüzden Linux’u ayarlardan yükleyene kadar yer tutucu olarak bekler</string>
+    <string name="store_needs_linux_app">Linux gerekiyor: Fedora’da komut çalıştırır, bu yüzden Linux’u ayarlardan yükleyince uygulama çekmecesinde görünür</string>
+    <string name="store_needs_linux_widget">Linux gerekiyor: Fedora’da komut çalıştırır, bu yüzden Linux’u ayarlardan yükleyene kadar yer tutucu olarak bekler</string>
 
     <string name="store_installs_packages">yüklediği paketler: %1$s</string>
     <string name="store_packages_none">yok</string>
     <string name="store_runs_no_commands">komut çalıştırmaz</string>
-    <string name="store_runs_commands">Arch’ta şu komutları çalıştırır:</string>
+    <string name="store_runs_commands">Fedora’da şu komutları çalıştırır:</string>
 
     <string name="store_installing">yükleniyor…</string>
     <string name="store_updating">güncelleniyor…</string>
@@ -113,7 +113,7 @@
     <string name="store_shared_unnamed_app">bir uygulama</string>
     <string name="store_shared_unnamed_widget">bir widget</string>
     <string name="store_shared_info">seninle paylaşıldı%1$s · %2$.1f KB</string>
-    <string name="store_shared_warning">Yalnızca gönderene güveniyorsan ekle. Aşağıdaki komutları Arch’ta senin adına, dosyalarına ve ağa erişerek çalıştırır.</string>
+    <string name="store_shared_warning">Yalnızca gönderene güveniyorsan ekle. Aşağıdaki komutları Fedora’da senin adına, dosyalarına ve ağa erişerek çalıştırır.</string>
     <string name="store_shared_needs_newer">daha yeni bir başlatıcı gerekiyor (owl %1$d); eklemek için başlatıcıyı güncelle</string>
     <string name="store_shared_replace">önceden paylaşılan %1$s yerine koy</string>
     <string name="store_add_to_drawer">uygulama çekmecesine ekle</string>

@@ -186,11 +186,12 @@ if [ ! -d "$inbox" ]; then
   exit 4
 fi
 
-# bash's own sleep and rm, where it has them, rather than starting them as
-# programs: each start is slow under proot.
+# bash's own sleep and rm, where it has them (Fedora's bash ships no loadable
+# builtins, so usually not), rather than starting them as programs: each start
+# is slow under proot.
 fast=
-enable -f /usr/lib/bash/sleep sleep 2>/dev/null && fast=1
-enable -f /usr/lib/bash/rm rm 2>/dev/null
+{ enable -f /usr/lib/bash/sleep sleep 2>/dev/null || enable -f /usr/lib64/bash/sleep sleep 2>/dev/null; } && fast=1
+enable -f /usr/lib/bash/rm rm 2>/dev/null || enable -f /usr/lib64/bash/rm rm 2>/dev/null
 
 id="${EPOCHREALTIME/./}-$$"
 # Each ended by a NUL: a notification's text can span lines. Written in place, not

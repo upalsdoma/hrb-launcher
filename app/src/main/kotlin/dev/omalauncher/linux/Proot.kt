@@ -17,7 +17,7 @@ class Proot(
 ) {
     private val nativeDir = File(context.applicationInfo.nativeLibraryDir)
     val filesDir: File = context.filesDir
-    val rootfs = File(filesDir, "arch")
+    val rootfs = File(filesDir, "fedora")
     val tmpDir = File(filesDir, "tmp")
 
     val runtimeDir = File(filesDir, "xdg")
@@ -73,14 +73,14 @@ class Proot(
         )
 
     /**
-     * Android's Chinese, Japanese and Korean font, which the guest has none of (Arch's is ~300 MB).
+     * Android's Chinese, Japanese and Korean font, which the guest has none of.
      * Absent on some devices; the guest then goes without, as before.
      */
     private val cjkFont = File("/system/fonts/NotoSansCJK-Regular.ttc")
 
     private val fixedBinds = listOf("/tmp" to tmpDir, "/dev/shm" to tmpDir, GUEST_RUNTIME_DIR to runtimeDir) + dataBinds
 
-    private val storageBinds = if (PhoneStorage.supported()) listOf(PhoneStorage.GUEST to PhoneStorage.root) else emptyList()
+    private val storageBinds = if (PhoneStorage.shared()) listOf(PhoneStorage.GUEST to PhoneStorage.root) else emptyList()
 
     private val binds = fixedBinds + storageBinds
 
@@ -127,8 +127,8 @@ class Proot(
             if (rootfs.isDirectory) File(rootfs, guest.removePrefix("/")).mkdirs()
         }
         // Its mount point, so / lists it; Android 10 has none (an empty one is all that's left there).
-        if (rootfs.isDirectory) storageMount.let { if (PhoneStorage.supported()) it.mkdirs() else it.delete() }
-        releasePacman()
+        if (rootfs.isDirectory) storageMount.let { if (PhoneStorage.shared()) it.mkdirs() else it.delete() }
+        releaseDnf()
         // An empty stand-in, so fontconfig lists the bound font when it reads the directory.
         if (rootfs.isDirectory) {
             val stub = File(rootfs, GUEST_CJK_FONT.removePrefix("/"))
@@ -141,21 +141,20 @@ class Proot(
         }
         for (sub in listOf("devices/system/cpu", "class", "block", "bus", "dev", "fs", "kernel")) File(sysDir, sub).mkdirs()
         // The stand-in was bound over /usr/bin/bwrap, which left proot's empty mount point there; no package owned
-        // it, so pacman refused to install bubblewrap and everything needing it (glycin, so GTK apps). A real
-        // bwrap is never empty.
+        // it, so rpm's file check refused to install bubblewrap and everything needing it (glycin, so GTK apps). A
+        // real bwrap is never empty.
         File(rootfs, "usr/bin/bwrap").takeIf { it.isFile && it.length() == 0L }?.delete()
         File(filesDir, "bwrap-shim").delete()
     }
 
-    private fun releasePacman() {
-        File(rootfs, "var/lib/pacman/db.lck").delete()
-        Pacman.dropUnfinished(File(rootfs, "var/lib/pacman/local")).takeIf { it.isNotEmpty() }?.let { Log.w("proot", "unfinished pacman entries dropped: $it") }
+    private fun releaseDnf() {
+        Dnf.release(rootfs).takeIf { it.isNotEmpty() }?.let { Log.w("proot", "dnf locks left by a killed run dropped: $it") }
     }
 
     fun stop() {
         stopped = true
         killAll()
-        releasePacman()
+        releaseDnf()
     }
 
     private val discardedTmp = File(filesDir, "tmp-discarded")

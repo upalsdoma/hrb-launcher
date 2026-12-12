@@ -36,18 +36,25 @@ private val CURATED =
 private val HIDDEN = listOf("avahi-discover", "bssh", "bvnc", "footclient", "foot-server", "vim", "nvim", "yazi")
 
 /**
- * Chromium and VS Code refuse to start as root without these, and the guest only has root: tapping their
- * icon did nothing. Both read a flags file: Arch's chromium launcher, and the `code` wrapper of the AUR's
- * visual-studio-code-bin (Arch Linux ARM packages no VS Code). VS Code also wants its data directory
- * named, so it gets the one it uses anyway.
+ * Chromium and VS Code refuse to start as root without these, and the guest only has root: tapping their icon did
+ * nothing. Fedora's chromium-browser takes no per-user flags file, so a shim in /usr/local/bin, which comes before
+ * /usr/bin on PATH, adds the flag and execs the real one; VS Code (from Microsoft's own repo) gets the same, with
+ * the data directory it uses anyway named.
  */
-private val ROOT_FLAGS =
+private val ROOT_SHIMS =
     mapOf(
-        "chromium-flags.conf" to "--no-sandbox\n",
-        "code-flags.conf" to "--no-sandbox\n--user-data-dir=${Proot.GUEST_HOME}/.config/Code\n",
+        "chromium" to "exec /usr/bin/chromium-browser --no-sandbox \"\$@\"\n",
+        "chromium-browser" to "exec /usr/bin/chromium-browser --no-sandbox \"\$@\"\n",
+        "code" to
+            "exec /usr/share/code/code --no-sandbox --user-data-dir=${Proot.GUEST_HOME}/.config/Code \"\$@\"\n",
     )
 
-fun rootFlags(home: File): List<Managed> = ROOT_FLAGS.map { (name, content) -> Managed.text(File(home, ".config/$name"), Policy.Seeded) { content } }
+fun rootShims(rootfs: File): List<Managed> =
+    ROOT_SHIMS.map { (name, body) ->
+        Managed.text(File(rootfs, "usr/local/bin/$name"), Policy.Owned, executable = true) {
+            "#!/bin/sh\n# omalauncher: the guest has only root, and this program won't run as root without the flag.\n$body"
+        }
+    }
 
 fun defaultApps(applications: File): List<Managed> {
     val hidden = HIDDEN.associateWith { "[Desktop Entry]\nType=Application\nName=$it\nNoDisplay=true\n" }

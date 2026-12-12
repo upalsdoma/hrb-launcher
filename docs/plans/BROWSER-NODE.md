@@ -63,7 +63,7 @@ Target use case:
 face "work" {
   meta { owl: 18 }
   page: -2
-  requires { pacman: ["tmux"] }
+  requires { dnf: ["tmux"] }
 
   state tab = "term"
   state url = "https://example.com"

@@ -38,10 +38,10 @@ data class PendingUpdates(
     val count get() = packages.size + tools.size
 }
 
-/** Updating is one job the user starts, never automatic: Arch upgrades are big and now and then need attention. */
+/** Updating is one job the user starts, never automatic: a Fedora upgrade is big and now and then needs attention. */
 class SystemUpdates(
     private val proot: Proot,
-    private val pacman: Pacman,
+    private val dnf: Dnf,
     private val agents: AgentStore,
 ) {
     private val file = File(proot.filesDir, "updates.json")
@@ -95,13 +95,13 @@ class SystemUpdates(
         val code = runCatching { proot.run(CHECK_SCRIPT) { out.appendLine(it) } }.getOrElse { -1 }
         val text = out.toString()
         val now = System.currentTimeMillis()
-        if (code != 0 || "#pacman-error" in text) {
+        if (code != 0 || "#dnf-error" in text) {
             Log.w(TAG, "check failed ($code): ${text.takeLast(300)}")
             return PendingUpdates(pending?.packages.orEmpty(), pending?.tools.orEmpty(), pending?.checkedAt ?: 0L, error = R.string.linux_updates_unreachable)
         }
         val packages =
             text
-                .substringAfter("#pacman\n")
+                .substringAfter("#dnf\n")
                 .substringBefore("#mise")
                 .lines()
                 .map { it.trim() }
@@ -132,9 +132,9 @@ class SystemUpdates(
 
     suspend fun updateAll(): Boolean {
         if (job is JobState.Working) return false
-        // mise's too, as agents install and remove with it: mise's first, as agent jobs never take pacman's.
+        // mise's too, as agents install and remove with it: mise's first, as agent jobs never take dnf's.
         job = JobState.Working(R.string.linux_job_waiting, emptyList())
-        val (ok, _) = agents.lock.withLock { proot.trackedJob(R.string.linux_job_updating, UPDATE_SCRIPT, pacman.lock) { job = it } }
+        val (ok, _) = agents.lock.withLock { proot.trackedJob(R.string.linux_job_updating, UPDATE_SCRIPT, dnf.lock) { job = it } }
         withContext(Dispatchers.IO) { agents.load() }
         check(force = true)
         return ok
@@ -144,23 +144,23 @@ class SystemUpdates(
         private const val VERSION = 1
 
         /**
-         * pacman against a private copy of the sync databases in /tmp (what checkupdates does,
-         * without fakeroot): the real ones stay as they are, so this can't cause a partial
-         * upgrade and never waits on pacman's lock. Then mise, if it's installed. A check Android killed
-         * leaves its own lock behind in /tmp, which outlives it until Linux restarts; [check] never runs
-         * two at once, so a lock no pacman holds is that leftover and goes (#322).
+         * dnf's metadata is refreshed, never its installed packages, so a check can't upgrade anything by itself.
+         * `repoquery --upgrades` names the new versions; rpm's list of what is installed, joined on the name, says
+         * which version each replaces. Then mise, if it's installed.
          */
         val CHECK_SCRIPT =
             """
             t=/tmp/omalauncher-updates
             mkdir -p "${'$'}t"
-            ln -sfn /var/lib/pacman/local "${'$'}t/local"
-            pgrep -x pacman >/dev/null || rm -f "${'$'}t/db.lck"
-            if pacman -Sy --dbpath "${'$'}t" --logfile /dev/null >/dev/null 2>&1; then
-              echo '#pacman'
-              pacman -Qu --dbpath "${'$'}t" 2>/dev/null
+            export LC_ALL=C
+            if dnf -q --refresh makecache >/dev/null 2>&1; then
+              echo '#dnf'
+              rpm -qa --qf '%{NAME} %{VERSION}-%{RELEASE}\n' | sort > "${'$'}t/old"
+              dnf -q repoquery --upgrades --qf '%{name} %{version}-%{release}\n' 2>/dev/null | sort > "${'$'}t/new"
+              join "${'$'}t/old" "${'$'}t/new" | awk '{print ${'$'}1" "${'$'}2" -> "${'$'}3}'
+              rm -f "${'$'}t/old" "${'$'}t/new"
             else
-              echo '#pacman-error'
+              echo '#dnf-error'
             fi
             echo '#mise'
             if command -v mise >/dev/null; then mise outdated --json 2>/dev/null; fi
@@ -168,12 +168,12 @@ class SystemUpdates(
             """.trimIndent()
 
         /**
-         * Databases refreshed (-Syy) even if pacman thinks they're current: mirrors lag each other. The old
+         * dnf's metadata refreshed even if dnf thinks it is current: mirrors lag each other. The old
          * versions go even when one tool fails to upgrade, or every updated agent stays installed twice
          * (1.1 GB); the tool that failed keeps its old version, since its config still selects it.
          */
         val UPDATE_SCRIPT =
-            "pacman -Syyu --noconfirm && $CLEAN_PACMAN_CACHE && " +
+            "dnf -y --refresh upgrade && $CLEAN_DNF_CACHE && " +
                 "if command -v mise >/dev/null; then $MISE_SELF_UPDATE && $MISE_NODE_FOR_AGENTS && mise upgrade; " +
                 "ok=\$?; $MISE_PRUNE; $MISE_CLEANUP; [ \$ok -eq 0 ]; fi && $OWN_UPDATES"
     }

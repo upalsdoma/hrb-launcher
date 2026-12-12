@@ -14,31 +14,38 @@ import java.io.File
 /**
  * Android shows an app without the storage permission only the files it made in shared storage itself, and lets it
  * make them only where they belong (any file in Download and Documents, pictures in Pictures and DCIM, …). Android 10
- * gives it no path into it at all.
+ * gives it no path into it at all. With "All files access" the app sees the whole storage, as Termux and Android's
+ * shell do, and so does Linux's /sdcard.
  */
 object PhoneStorage {
     /** Where Linux sees it, as Termux and Android's own shell do: a guest path, not Android's. */
     @SuppressLint("SdCardPath")
     const val GUEST = "/sdcard"
 
-    fun supported(): Boolean = Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q
+    /** Android 11 and newer, where all files is a switch the user turns on for the app. */
+    fun supported(): Boolean = Build.VERSION.SDK_INT >= Build.VERSION_CODES.R
 
+    /** Android 10 and newer, where the storage can be reached at all: by that switch, or its legacy mode. */
+    fun shared(): Boolean = Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q
+
+    /** The storage itself, /storage/emulated/0 for the phone's owner. */
+    val root: File get() = Environment.getExternalStorageDirectory()
+
+    /** Android 11 and newer's switch, or the install-time permission Android 10 has instead. */
     fun hasAllFilesAccess(context: Context): Boolean =
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+        if (supported()) {
             Environment.isExternalStorageManager()
         } else {
             context.hasPermission(Manifest.permission.WRITE_EXTERNAL_STORAGE)
         }
 
+    /** Android's own page for it: no app can grant itself this, as with every permission. */
     fun allFilesIntent(context: Context): Intent =
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+        if (supported()) {
             Intent(Settings.ACTION_MANAGE_APP_ALL_FILES_ACCESS_PERMISSION, Uri.parse("package:${context.packageName}"))
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
         } else {
             Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", context.packageName, null))
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
         }
-
-    /** The storage itself, /storage/emulated/0 for the phone's owner. */
-    val root: File get() = Environment.getExternalStorageDirectory()
 }

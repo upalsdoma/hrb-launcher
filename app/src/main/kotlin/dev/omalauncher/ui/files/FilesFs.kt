@@ -135,7 +135,7 @@ internal class FilesFs(
         private const val NOT_THE_FOLDER = "a phone folder itself is added and removed in settings (permissions)"
         private const val NOT_HERE = "add phone folders in settings (permissions); files go in them"
 
-        /** /sdcard has only Linux's own files; a folder the user granted has everyone's. */
+        /** /sdcard has only Linux's own files without all files access; a folder the user granted has everyone's either way. */
         fun viaGrant(
             path: String,
             grants: List<Pair<String, String>>,
