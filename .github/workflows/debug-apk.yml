@@ -1,0 +1,66 @@
+name: debug apk
+
+# A sideloadable debug APK of a branch, built on a runner with the NDK, proot and the two
+# libraries the app needs. For trying Linux out on a phone, not for the store: debug-signed,
+# and it uploads the APK itself, which `ci` doesn't.
+on:
+  workflow_dispatch:
+  push:
+    branches: [fedora]
+
+permissions:
+  contents: read
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 25
+
+      - uses: gradle/actions/setup-gradle@v6
+
+      - name: Install the NDK and libarchive
+        run: |
+          sudo apt-get update -q && sudo apt-get install -yq libarchive-tools
+          ndk=$(sed -n 's/^NDK_VERSION=//p' scripts/fetch-proot.sh)
+          [ -d "$ANDROID_HOME/ndk/$ndk" ] || yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install "ndk;$ndk" >/dev/null
+
+      - name: Fetch proot
+        run: scripts/fetch-proot.sh
+
+      - uses: actions/cache@v6
+        with:
+          path: |
+            build/zig
+            ~/.cache/zig
+          key: ghostty-vt-${{ runner.os }}-${{ hashFiles('scripts/fetch-ghostty-vt.sh') }}
+
+      - name: Build libghostty-vt
+        run: scripts/fetch-ghostty-vt.sh
+
+      - uses: actions/cache@v6
+        id: sherpa
+        with:
+          path: app/libs
+          key: sherpa-onnx-${{ runner.os }}-${{ hashFiles('scripts/fetch-sherpa.sh') }}
+
+      - name: Build sherpa-onnx
+        if: steps.sherpa.outputs.cache-hit != 'true'
+        run: |
+          cmake=$(sed -n 's/^CMAKE_VERSION=//p' scripts/fetch-sherpa.sh)
+          [ -d "$ANDROID_HOME/cmake/$cmake" ] || yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install "cmake;$cmake" >/dev/null
+          JAVA_HOME=$JAVA_HOME_17_X64 scripts/fetch-sherpa.sh
+
+      - name: Build the APK
+        run: ./gradlew :app:assembleFossDebug
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: omalauncher-fedora-debug
+          path: app/build/outputs/apk/foss/debug/*.apk
+          if-no-files-found: error
